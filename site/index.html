@@ -47,6 +47,7 @@ td.n,th.n{text-align:right;white-space:nowrap}.pos{color:var(--up)}.neg{color:va
 .note{background:var(--card);border-radius:12px;padding:14px 16px}
 details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 pre,.scroll{overflow-x:auto}
+.replay{background:var(--card);border-radius:14px;padding:clamp(16px,2.5vw,24px);margin-bottom:18px}.dayc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:center}.kv4{grid-template-columns:repeat(2,minmax(0,1fr))}.side.sell{background:var(--dn);color:#fff}.strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:16px}.sq{min-height:0;width:20px;height:20px;padding:0;border-radius:5px;border:0}.sq.win{background:var(--up)}.sq.loss{background:var(--dn)}.sq.none{background:var(--line)}.sq.on{outline:3px solid var(--ink);outline-offset:2px}button:disabled{opacity:.4;cursor:default}@media(max-width:860px){.dayc{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:13px}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.rung{grid-template-columns:6em minmax(0,1fr) 5em}.steps li{grid-template-columns:2.2em minmax(0,1fr)}.steps li button{grid-column:2}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
@@ -116,15 +117,51 @@ function Chart({pts}){
   return html`<div class="fig"><svg ref=${ref} role="img" aria-label="Running net profit"></svg></div>`;
 }
 
+
+function DayByDay({items,scale,onClose}){
+  const [i,setI]=useState(items.length-1),[play,setPlay]=useState(false);
+  const n=items.length,clamp=v=>Math.max(0,Math.min(n-1,v));
+  useEffect(()=>{if(!play)return;if(i>=n-1){setPlay(false);return}const t=setTimeout(()=>setI(v=>clamp(v+1)),1400);return()=>clearTimeout(t)},[play,i,n]);
+  useEffect(()=>{const k=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')setI(v=>clamp(v+1));if(e.key==='ArrowLeft')setI(v=>clamp(v-1));if(e.key==='Escape')onClose()};window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k)},[n]);
+  if(!n)return html`<div class="note">No days to show yet.</div>`;
+  const t=items[i];let run=0;for(let j=0;j<=i;j++)run+=(items[j].net||0)*scale;
+  const traded=t.entry!=null&&t.exit!=null,net=(t.net||0)*scale;
+  const outcome=!traded?(t.note||'No trade'):t.how==='stop'?`Stopped out${t.exit_time?' at '+t.exit_time:''}`:`Held to the close${t.exit_time?' ('+t.exit_time+')':''}`;
+  return html`<section class="replay" aria-label="Every day in order">
+    <div class="top" style=${{marginBottom:'12px'}}><b>Day ${i+1} of ${n} · ${t.date}</b>
+      <span class="chips" style=${{margin:'0'}}>
+        <button onClick=${()=>{setPlay(false);setI(clamp(i-1))}} disabled=${i===0}>◀ Previous</button>
+        <button onClick=${()=>{if(i>=n-1)setI(0);setPlay(!play)}}>${play?'Pause':'▶ Play'}</button>
+        <button onClick=${()=>{setPlay(false);setI(clamp(i+1))}} disabled=${i===n-1}>Next ▶</button>
+        <button onClick=${onClose}>Close</button></span></div>
+    <div class="dayc">
+      <div><span class=${'side '+(t.side==='SELL'?'sell':'')}>${t.side||'—'}</span> <span class="small mute">${t.relvol?'Volume '+num(t.relvol,1)+'× normal · ':''}${t.source}</span>
+        <div class="big" style=${{fontSize:'clamp(32px,6vw,52px)',margin:'6px 0'}}>${t.symbol||'No trade'}</div>
+        <div class=${'status '+(traded?(net>=0?'pos':'neg'):'mute')}>${outcome}${traded?': '+signed(net):''}</div></div>
+      <div class="kv kv4">
+        <div><span>Entry${t.entry_time?' '+t.entry_time:''}</span><b>${num(t.entry)}</b></div>
+        <div><span>Stop</span><b>${num(t.stop)}</b></div>
+        <div><span>Exit</span><b>${num(t.exit)}</b></div>
+        <div><span>Running total</span><b class=${run>=0?'pos':'neg'}>${signed(run)}</b></div></div>
+    </div>
+    <div class="strip" role="list" aria-label="Jump to a day">${items.map((d,j)=>html`<button key=${d.date} role="listitem" class=${'sq '+(d.entry==null||d.exit==null?'none':(d.net>=0?'win':'loss'))+(j===i?' on':'')} title=${d.date+' '+(d.symbol||'no trade')+(d.net?' '+signed(d.net*scale):'')} aria-label=${'Day '+(j+1)+', '+d.date} onClick=${()=>{setPlay(false);setI(j)}}></button>`)}</div>
+    <p class="small mute" style=${{margin:'8px 0 0'}}>Green = profit, red = loss, grey = no trade. Use the arrow keys to step through.</p>
+  </section>`;
+}
+
 function App(){
   const {days,backtest,loading,err,slow}=useDb();
   const [cap,setCap]=useState(()=>load('vgb-cap',20000)),[custom,setCustom]=useState('');
-  const [showBt,setShowBt]=useState(()=>load('vgb-bt',true));
+  const [showBt,setShowBt]=useState(()=>load('vgb-bt',true)),[seq,setSeq]=useState(false);
   useEffect(()=>save('vgb-cap',cap),[cap]);useEffect(()=>save('vgb-bt',showBt),[showBt]);
   const latest=days[0],today=todayIST(),isToday=latest&&latest.date===today,p=latest&&latest.pick;
   const risk=cap/100,qty=p&&p.risk_per_share>0?Math.floor(Math.min(risk/p.risk_per_share,cap*5/p.entry_trigger)):0;
   const live=days.filter(d=>d.pick&&d.pick.pnl_200_risk&&d.pick.pnl_200_risk.final).map(d=>({date:d.date,symbol:d.pick.symbol,side:d.pick.side,entry:d.pick.filled_at,stop:d.pick.stop,exit:d.pick.exit_price,how:d.pick.exit_reason,net:d.pick.pnl_200_risk.net,source:'live'}));
   const hist=useMemo(()=>{const m=new Map();(showBt?backtest:[]).forEach(t=>m.set(t.date,t));live.forEach(t=>m.set(t.date,t));return[...m.values()].sort((a,b)=>a.date<b.date?-1:1)},[backtest,days,showBt]);
+  const seqItems=useMemo(()=>{const m=new Map();(showBt?backtest:[]).forEach(t=>m.set(t.date,{...t,source:'backtest'}));
+    days.forEach(d=>{const p=d.pick;if(!p){m.set(d.date,{date:d.date,source:'live',note:'No signal today'});return}
+      const fin=p.pnl_200_risk&&p.pnl_200_risk.final;m.set(d.date,{date:d.date,symbol:p.symbol,side:p.side,relvol:p.relvol,entry:p.filled_at,stop:p.stop,exit:fin?p.exit_price:null,how:p.exit_reason,entry_time:p.entry_time,exit_time:p.exit_time,net:fin?p.pnl_200_risk.net:0,source:'live',note:STATUS[p.status]||p.status})});
+    return[...m.values()].sort((a,b)=>a.date<b.date?-1:1)},[backtest,days,showBt]);
   const scale=risk/200,pts=[];let c=0;hist.forEach(t=>{c+=t.net*scale;pts.push({x:t.date,y:c})});
   const wins=hist.filter(t=>t.net>0).length,total=hist.reduce((a,t)=>a+t.net*scale,0);
   let peak=0,dd=0;pts.forEach(q=>{peak=Math.max(peak,q.y);dd=Math.min(dd,q.y-peak)});
@@ -161,7 +198,8 @@ function App(){
   </div></div>`}
 
   <div class="band" style=${{paddingTop:'0'}}><div class="wrap">
-    <div class="top"><h2 style=${{margin:'0'}}>Track record</h2><label class="small"><input type="checkbox" style=${{width:'auto',minHeight:'0'}} checked=${showBt} onChange=${e=>setShowBt(e.target.checked)}/> Include backtest (29 Sep – 2 Dec 2026)</label></div>
+    <div class="top"><h2 style=${{margin:'0'}}>Track record</h2><button onClick=${()=>setSeq(!seq)} aria-expanded=${seq}>${seq?'Hide day by day':'▶ Play every day'}</button><label class="small"><input type="checkbox" style=${{width:'auto',minHeight:'0'}} checked=${showBt} onChange=${e=>setShowBt(e.target.checked)}/> Include backtest (29 Sep – 2 Dec 2026)</label></div>
+    ${seq&&html`<${DayByDay} items=${seqItems} scale=${scale} onClose=${()=>setSeq(false)}/>`}
     <div class="stats"><div><span class="small mute">Trades</span><b>${hist.length}</b></div><div><span class="small mute">Win rate</span><b>${hist.length?Math.round(100*wins/hist.length)+'%':'—'}</b></div><div><span class="small mute">Net P&L at ${inr(risk,0)} risk</span><b class=${total>=0?'pos':'neg'}>${hist.length?signed(total):'—'}</b></div><div><span class="small mute">Worst drop</span><b>${hist.length?signed(dd):'—'}</b></div></div>
     ${hist.length?html`<${Chart} pts=${pts}/>`:html`<p class="note">No completed trades yet.</p>`}
     <div class="scroll" style=${{marginTop:'16px'}}><table class="stack"><thead><tr><th>Date</th><th>Stock</th><th>Side</th><th class="n">Entry</th><th class="n">Stop</th><th class="n">Exit</th><th>How</th><th class="n">Net P&L</th><th>Source</th></tr></thead>
