@@ -47,7 +47,8 @@ td.n,th.n{text-align:right;white-space:nowrap}.pos{color:var(--up)}.neg{color:va
 .note{background:var(--card);border-radius:12px;padding:14px 16px}
 details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 pre,.scroll{overflow-x:auto}
-.replay{background:var(--card);border-radius:14px;padding:clamp(16px,2.5vw,24px);margin-bottom:18px}.dayc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:center}.kv4{grid-template-columns:repeat(2,minmax(0,1fr))}.side.sell{background:var(--dn);color:#fff}.strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:16px}.sq{min-height:0;width:20px;height:20px;padding:0;border-radius:5px;border:0}.sq.win{background:var(--up)}.sq.loss{background:var(--dn)}.sq.none{background:var(--line)}.sq.on{outline:3px solid var(--ink);outline-offset:2px}button:disabled{opacity:.4;cursor:default}@media(max-width:860px){.dayc{grid-template-columns:minmax(0,1fr)}}
+.replay{background:var(--card);border-radius:14px;padding:clamp(16px,2.5vw,24px);margin-bottom:18px}.dayc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:center}.kv4{grid-template-columns:repeat(2,minmax(0,1fr))}.side.sell{background:var(--dn);color:#fff}.strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:16px}.sq{min-height:0;width:20px;height:20px;padding:0;border-radius:5px;border:0}.sq.win{background:var(--up)}.sq.loss{background:var(--dn)}.sq.none{background:var(--line)}.sq.on{outline:3px solid var(--ink);outline-offset:2px}button:disabled{opacity:.4;cursor:default}/* seq table */.seqt td,.seqt th{white-space:nowrap}.seqt tr.cur td{background:var(--mint);color:var(--mintInk)}.seqt tbody tr:hover td{background:var(--line)}
+@media(max-width:860px){.dayc{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:13px}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.rung{grid-template-columns:6em minmax(0,1fr) 5em}.steps li{grid-template-columns:2.2em minmax(0,1fr)}.steps li button{grid-column:2}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
@@ -119,7 +120,7 @@ function Chart({pts}){
 
 
 function DayByDay({items,scale,onClose}){
-  const [i,setI]=useState(items.length-1),[play,setPlay]=useState(false);
+  const [i,setI]=useState(items.length-1),[play,setPlay]=useState(false),[mode,setMode]=useState('table');
   const n=items.length,clamp=v=>Math.max(0,Math.min(n-1,v));
   useEffect(()=>{if(!play)return;if(i>=n-1){setPlay(false);return}const t=setTimeout(()=>setI(v=>clamp(v+1)),1400);return()=>clearTimeout(t)},[play,i,n]);
   useEffect(()=>{const k=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')setI(v=>clamp(v+1));if(e.key==='ArrowLeft')setI(v=>clamp(v-1));if(e.key==='Escape')onClose()};window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k)},[n]);
@@ -127,13 +128,27 @@ function DayByDay({items,scale,onClose}){
   const t=items[i];let run=0;for(let j=0;j<=i;j++)run+=(items[j].net||0)*scale;
   const traded=t.entry!=null&&t.exit!=null,net=(t.net||0)*scale;
   const outcome=!traded?(t.note||'No trade'):t.how==='stop'?`Stopped out${t.exit_time?' at '+t.exit_time:''}`:`Held to the close${t.exit_time?' ('+t.exit_time+')':''}`;
-  return html`<section class="replay" aria-label="Every day in order">
+  let cum=0;const rows=items.map((d,j)=>{const tr=d.entry!=null&&d.exit!=null,v=(d.net||0)*scale;cum+=v;return{...d,j,tr,v,cum}});
+  const tabs=html`<div class="chips" role="tablist" style=${{margin:'0 0 12px'}}>
+      <button class="chip" role="tab" aria-pressed=${mode==='table'} onClick=${()=>{setPlay(false);setMode('table')}}>Table</button>
+      <button class="chip" role="tab" aria-pressed=${mode==='card'} onClick=${()=>setMode('card')}>One day at a time</button>
+      <button class="chip" onClick=${onClose}>Close</button></div>`;
+  if(mode==='table')return html`<section class="replay" aria-label="Every day in order">${tabs}
+    <div class="scroll"><table class="seqt"><thead><tr><th class="n">#</th><th>Date</th><th>Stock</th><th class="n">P&L</th><th class="n">Total</th><th>Side</th><th>Result</th><th class="n">Entry</th><th class="n">Stop</th><th class="n">Exit</th><th class="n">Vol ×</th></tr></thead>
+    <tbody>${rows.map(r=>html`<tr key=${r.date} class=${r.j===i?'cur':''} onClick=${()=>{setI(r.j);setMode('card')}} style=${{cursor:'pointer'}}>
+      <td class="n mute">${r.j+1}</td><td style=${{whiteSpace:'nowrap'}}>${r.date.slice(5)}</td><td><b>${r.symbol||'—'}</b></td>
+      <td class=${'n '+(r.tr?(r.v>=0?'pos':'neg'):'mute')}>${r.tr?signed(r.v):'—'}</td><td class=${'n '+(r.cum>=0?'pos':'neg')}><b>${signed(r.cum)}</b></td>
+      <td class=${r.side==='BUY'?'pos':r.side==='SELL'?'neg':''}>${r.side||'—'}</td>
+      <td>${!r.tr?html`<span class="mute">${r.note||'No trade'}</span>`:r.how==='stop'?'Stop hit':'Held to close'}</td>
+      <td class="n">${r.tr?html`${num(r.entry)}<br/><span class="small mute">${r.entry_time||''}</span>`:'—'}</td><td class="n">${num(r.stop)}</td>
+      <td class="n">${r.tr?html`${num(r.exit)}<br/><span class="small mute">${r.exit_time||''}</span>`:'—'}</td><td class="n">${r.relvol?num(r.relvol,1):'—'}</td></tr>`)}</tbody></table></div>
+    <p class="small mute" style=${{margin:'8px 0 0'}}>Oldest first (dates shown as month-day). Scroll right for side, entry, stop and exit. P&L after charges at your selected risk. Tap a row to open that day.</p></section>`;
+  return html`<section class="replay" aria-label="Every day in order">${tabs}
     <div class="top" style=${{marginBottom:'12px'}}><b>Day ${i+1} of ${n} · ${t.date}</b>
       <span class="chips" style=${{margin:'0'}}>
         <button onClick=${()=>{setPlay(false);setI(clamp(i-1))}} disabled=${i===0}>◀ Previous</button>
         <button onClick=${()=>{if(i>=n-1)setI(0);setPlay(!play)}}>${play?'Pause':'▶ Play'}</button>
-        <button onClick=${()=>{setPlay(false);setI(clamp(i+1))}} disabled=${i===n-1}>Next ▶</button>
-        <button onClick=${onClose}>Close</button></span></div>
+        <button onClick=${()=>{setPlay(false);setI(clamp(i+1))}} disabled=${i===n-1}>Next ▶</button></span></div>
     <div class="dayc">
       <div><span class=${'side '+(t.side==='SELL'?'sell':'')}>${t.side||'—'}</span> <span class="small mute">${t.relvol?'Volume '+num(t.relvol,1)+'× normal · ':''}${t.source}</span>
         <div class="big" style=${{fontSize:'clamp(32px,6vw,52px)',margin:'6px 0'}}>${t.symbol||'No trade'}</div>
@@ -198,7 +213,7 @@ function App(){
   </div></div>`}
 
   <div class="band" style=${{paddingTop:'0'}}><div class="wrap">
-    <div class="top"><h2 style=${{margin:'0'}}>Track record</h2><button onClick=${()=>setSeq(!seq)} aria-expanded=${seq}>${seq?'Hide day by day':'▶ Play every day'}</button><label class="small"><input type="checkbox" style=${{width:'auto',minHeight:'0'}} checked=${showBt} onChange=${e=>setShowBt(e.target.checked)}/> Include backtest (29 Sep – 2 Dec 2026)</label></div>
+    <div class="top"><h2 style=${{margin:'0'}}>Track record</h2><button onClick=${()=>setSeq(!seq)} aria-expanded=${seq}>${seq?'Hide day by day':'▶ Every day in order'}</button><label class="small"><input type="checkbox" style=${{width:'auto',minHeight:'0'}} checked=${showBt} onChange=${e=>setShowBt(e.target.checked)}/> Include backtest (29 Sep – 2 Dec 2026)</label></div>
     ${seq&&html`<${DayByDay} items=${seqItems} scale=${scale} onClose=${()=>setSeq(false)}/>`}
     <div class="stats"><div><span class="small mute">Trades</span><b>${hist.length}</b></div><div><span class="small mute">Win rate</span><b>${hist.length?Math.round(100*wins/hist.length)+'%':'—'}</b></div><div><span class="small mute">Net P&L at ${inr(risk,0)} risk</span><b class=${total>=0?'pos':'neg'}>${hist.length?signed(total):'—'}</b></div><div><span class="small mute">Worst drop</span><b>${hist.length?signed(dd):'—'}</b></div></div>
     ${hist.length?html`<${Chart} pts=${pts}/>`:html`<p class="note">No completed trades yet.</p>`}
