@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volume Gainer Breakout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a trading desk ticket — calm, exact, numbers first.
+   IDEA: the morning order slip a dealer hands you: stock, side, three prices, quantity.
+   PICTURE: a price ladder (range high, entry, stop, range low) with the live price marked.
+   COLOUR and TYPE: black and white plus one mint field holding today's pick; Space Grotesk 700 + Inter.
+   LAYOUT: mint ticket left, ladder right; orders, candidates, track record and rules below. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d0c);--ink:light-dark(#0b0d0c,#f2f4f3);--mute:light-dark(#5b625f,#9aa39f);--line:light-dark(#e3e6e4,#252a28);--mint:light-dark(#b8f5d0,#173a27);--mintInk:light-dark(#08331b,#c9f9dc);--up:light-dark(#0b7a3b,#5fe39a);--dn:light-dark(#b42318,#ff8a80);--card:light-dark(#f6f7f6,#141716)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:24px;margin-bottom:14px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.mute{color:var(--mute)}.small{font-size:13px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ticket{background:var(--mint);color:var(--mintInk);padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:16px}
+.sym{font-size:clamp(40px,7vw,72px)}.side{display:inline-block;font:700 15px "Space Grotesk";padding:4px 12px;border-radius:999px;background:var(--mintInk);color:var(--mint)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.kv div span{display:block;font-size:13px;opacity:.75}.kv b{font:700 clamp(20px,2.6vw,28px) "Space Grotesk";white-space:nowrap}
+.status{font-weight:600}
+.ladder{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:center}
+.rung{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6em;align-items:center;gap:10px;height:46px}
+.rung .bar{height:2px;background:var(--line);position:relative}.rung.key .bar{height:3px;background:var(--ink)}.rung.stop .bar{background:var(--dn)}.rung.entry .bar{background:var(--up)}
+.rung .p{text-align:right;font:600 16px "Space Grotesk";white-space:nowrap}.rung .l{font-size:13px;color:var(--mute)}
+.mark{position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);transform:translateX(-50%)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+button,.chip{font:500 15px Inter;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
+input{font:16px Inter;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:9em}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;background:var(--card);border-radius:12px}
+.steps li::before{content:counter(s);font:700 18px "Space Grotesk";width:1.8em;height:1.8em;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--bg)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}th{font-size:13px;color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap}.pos{color:var(--up)}.neg{color:var(--dn)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stats div{background:var(--card);border-radius:12px;padding:12px 14px}.stats b{display:block;font:700 24px "Space Grotesk";white-space:nowrap}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.note{background:var(--card);border-radius:12px;padding:14px 16px}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+pre,.scroll{overflow-x:auto}
+@media(max-width:860px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.rung{grid-template-columns:6em minmax(0,1fr) 5em}.steps li{grid-template-columns:2.2em minmax(0,1fr)}.steps li button{grid-column:2}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.mark{transition:left .6s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="root"><div class="band"><div class="wrap"><h1>Volume Gainer Breakout</h1><p class="mute">Loading today's scan…</p></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+const {useState,useEffect,useRef,useMemo}=React; const html=htm.bind(React.createElement);
+const inr=(x,d=2)=>x==null||isNaN(x)?'—':'₹'+Number(x).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const num=(x,d=2)=>x==null||isNaN(x)?'—':Number(x).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const signed=x=>(x>0?'+':x<0?'−':'')+inr(Math.abs(x),0);
+const todayIST=()=>{const d=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const STATUS={waiting_for_breakout:'Order placed: waiting for the breakout',in_trade:'In trade: hold until 3:20',stopped_out:'Stopped out: done for today',closed_at_eod:'Closed at 3:20',cancelled_no_breakout:'No breakout by 11:00: no trade today',no_signal:'No signal today'};
+const CAPS=[10000,20000,50000,100000];
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+function useDb(){
+  const [st,setSt]=useState({days:[],backtest:[],loading:true,err:null,slow:false});
+  useEffect(()=>{let alive=true;const t=setTimeout(()=>alive&&setSt(s=>({...s,slow:true})),10000);const bust='?t='+Date.now();
+    Promise.all([fetch('signals/days.json'+bust).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('signals/backtest.json'+bust).then(r=>r.ok?r.json():{trades:[]}).catch(()=>({trades:[]}))])
+      .then(([days,bt])=>{clearTimeout(t);if(!alive)return;days=(Array.isArray(days)?days:[]).sort((x,y)=>x.date<y.date?1:-1);setSt({days,backtest:bt.trades||[],loading:false,err:null,slow:false})})
+      .catch(()=>{clearTimeout(t);alive&&setSt(s=>({...s,loading:false,err:'Could not load the scan files.'}))});
+    return()=>{alive=false;clearTimeout(t)}},[]);
+  return st;
+}
+
+function Ladder({p}){
+  const lv=[{k:'high',l:'Range high',v:p.high},{k:p.side==='BUY'?'entry key':'',l:p.side==='BUY'?'Buy above':'',v:p.side==='BUY'?p.entry_trigger:null},{k:'stop key',l:'Stop (middle)',v:p.stop},{k:p.side==='SELL'?'entry key':'',l:p.side==='SELL'?'Sell below':'',v:p.side==='SELL'?p.entry_trigger:null},{k:'low',l:'Range low',v:p.low}].filter(r=>r.v!=null);
+  const lo=Math.min(p.low,p.last_price??p.low),hi=Math.max(p.high,p.last_price??p.high),pct=v=>hi>lo?((v-lo)/(hi-lo))*100:50;
+  return html`<div class="ladder" aria-label="Price levels">
+    <p class="small mute" style="margin:0 0 6px">9:15–9:30 range and today's levels</p>
+    ${lv.map(r=>html`<div class=${'rung '+r.k} key=${r.l}><span class="l">${r.l}</span><div class="bar"></div><span class="p">${num(r.v)}</span></div>`)}
+    ${p.last_price!=null&&html`<div class="rung"><span class="l">Last price</span><div class="bar"><span class="mark" style=${{left:pct(p.last_price)+'%'}} title="Position within the day's levels"></span></div><span class="p">${num(p.last_price)}</span></div>`}
+  </div>`;
+}
+
+function Steps({p,qty}){
+  const buy=p.side==='BUY',[copied,setC]=useState('');
+  const copy=(t,id)=>{navigator.clipboard?.writeText(String(t)).then(()=>{setC(id);setTimeout(()=>setC(''),1500)}).catch(()=>{})};
+  const rows=[
+    {id:'e',t:html`<span><b>${buy?'BUY':'SELL'} ${qty} ${p.symbol}</b>, Kite product <b>MIS</b>, order type <b>SL</b>: trigger <b>${num(p.entry_trigger)}</b>, limit <b>${num(p.entry_limit)}</b></span>`,c:p.entry_trigger},
+    {id:'s',t:html`<span>When filled, place the stop: <b>${buy?'SELL':'BUY'} ${qty}</b>, order type <b>SL</b>, trigger <b>${num(p.stop)}</b></span>`,c:p.stop},
+    {id:'c',t:html`<span>Not filled by <b>11:00</b>? Cancel the order. No trade today.</span>`},
+    {id:'x',t:html`<span>In the trade, do nothing until <b>3:15–3:20</b>, then square off and cancel the stop order.</span>`}];
+  return html`<ol class="steps">${rows.map(r=>html`<li key=${r.id}>${r.t}${r.c!=null?html`<button onClick=${()=>copy(r.c,r.id)} aria-label="Copy price">${copied===r.id?'Copied':'Copy price'}</button>`:html`<span></span>`}</li>`)}</ol>`;
+}
+
+function Chart({pts}){
+  const ref=useRef(null);
+  useEffect(()=>{const s=ref.current;if(!s)return;const draw=()=>{const W=s.clientWidth,H=s.clientHeight,pad={l:56,r:12,t:12,b:26};
+    if(!pts.length){s.innerHTML='';return}
+    const ys=[0,...pts.map(p=>p.y)],mn=Math.min(...ys),mx=Math.max(...ys),sx=i=>pad.l+(pts.length<2?0:i*(W-pad.l-pad.r)/(pts.length-1)),sy=v=>pad.t+(mx===mn?0.5:(mx-v)/(mx-mn))*(H-pad.t-pad.b);
+    const d=pts.map((p,i)=>(i?'L':'M')+sx(i).toFixed(1)+' '+sy(p.y).toFixed(1)).join(' ');
+    const ticks=[mn,0,mx].filter((v,i,a)=>a.indexOf(v)===i);
+    s.innerHTML=`${ticks.map(v=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="currentColor" stroke-opacity="${v===0?.35:.12}"/><text x="${pad.l-8}" y="${sy(v)+4}" text-anchor="end" font-size="12" fill="currentColor" fill-opacity=".6">${(v<0?'−':'')+'₹'+Math.abs(Math.round(v)).toLocaleString('en-IN')}</text>`).join('')}
+      <path d="${d}" fill="none" stroke="var(--up)" stroke-width="2.5" stroke-linejoin="round"/>
+      ${W>520?`<text x="${pad.l}" y="${H-6}" font-size="12" fill="currentColor" fill-opacity=".6">${pts[0].x}</text><text x="${W-pad.r}" y="${H-6}" text-anchor="end" font-size="12" fill="currentColor" fill-opacity=".6">${pts[pts.length-1].x}</text>`:''}`};
+    const ro=new ResizeObserver(draw);ro.observe(s);draw();return()=>ro.disconnect()},[pts]);
+  return html`<div class="fig"><svg ref=${ref} role="img" aria-label="Running net profit"></svg></div>`;
+}
+
+function App(){
+  const {days,backtest,loading,err,slow}=useDb();
+  const [cap,setCap]=useState(()=>load('vgb-cap',20000)),[custom,setCustom]=useState('');
+  const [showBt,setShowBt]=useState(()=>load('vgb-bt',true));
+  useEffect(()=>save('vgb-cap',cap),[cap]);useEffect(()=>save('vgb-bt',showBt),[showBt]);
+  const latest=days[0],today=todayIST(),isToday=latest&&latest.date===today,p=latest&&latest.pick;
+  const risk=cap/100,qty=p&&p.risk_per_share>0?Math.floor(Math.min(risk/p.risk_per_share,cap*5/p.entry_trigger)):0;
+  const live=days.filter(d=>d.pick&&d.pick.pnl_200_risk&&d.pick.pnl_200_risk.final).map(d=>({date:d.date,symbol:d.pick.symbol,side:d.pick.side,entry:d.pick.filled_at,stop:d.pick.stop,exit:d.pick.exit_price,how:d.pick.exit_reason,net:d.pick.pnl_200_risk.net,source:'live'}));
+  const hist=useMemo(()=>{const m=new Map();(showBt?backtest:[]).forEach(t=>m.set(t.date,t));live.forEach(t=>m.set(t.date,t));return[...m.values()].sort((a,b)=>a.date<b.date?-1:1)},[backtest,days,showBt]);
+  const scale=risk/200,pts=[];let c=0;hist.forEach(t=>{c+=t.net*scale;pts.push({x:t.date,y:c})});
+  const wins=hist.filter(t=>t.net>0).length,total=hist.reduce((a,t)=>a+t.net*scale,0);
+  let peak=0,dd=0;pts.forEach(q=>{peak=Math.max(peak,q.y);dd=Math.min(dd,q.y-peak)});
+
+  return html`<div>
+  <div class="band"><div class="wrap">
+    <div class="top"><h1>${isToday?"Today's pick":'Latest pick'}${latest?html` <span class="mute" style="font-size:.55em">${latest.date}</span>`:''}</h1>
+      <span class="small mute">${latest?`Scanned ${latest.generated_at} · data to ${latest.data_as_of}`:''}</span></div>
+    ${loading&&html`<p class="note">${slow?'The scan data can’t be reached yet. Check your connection.':'Loading scans…'}</p>`}
+    ${err&&html`<p class="note">${err}</p>`}
+    ${!loading&&!err&&!latest&&html`<p class="note">No scans yet. Run the Daily scan workflow after 9:31 to get today's pick.</p>`}
+    ${latest&&!isToday&&html`<p class="note small">Today's scan hasn't been run yet (Actions → Daily scan → Run workflow, after 9:31). Showing the last scan from ${latest.date}.</p>`}
+    ${latest&&!p&&html`<p class="note">${STATUS[latest.status]||latest.status}. ${latest.message||''}</p>`}
+    ${p&&html`<div class="hero">
+      <div class="ticket">
+        <div><span class="side">${p.side}</span> <span class="small" style="margin-left:8px">Volume ${num(p.relvol,1)}× normal · ${p.change_pct!=null?(p.change_pct>0?'+':'')+num(p.change_pct)+'% today':''}</span></div>
+        <div class="big sym">${p.symbol}</div>
+        <div class="status">${STATUS[p.status]||p.status}${p.entry_time?` · entered ${p.entry_time} at ${num(p.filled_at)}`:''}${p.exit_time?` · exited ${p.exit_time} at ${num(p.exit_price)}`:''}</div>
+        <div class="kv"><div><span>${p.side==='BUY'?'Buy above':'Sell below'}</span><b>${num(p.entry_trigger)}</b></div><div><span>Stop-loss</span><b>${num(p.stop)}</b></div><div><span>Quantity</span><b>${qty}</b></div></div>
+        <div class="small">Risk ${inr(qty*p.risk_per_share,0)} · position ${inr(qty*p.entry_trigger,0)} · ${p.pnl_200_risk?`P&L at ₹200 risk: ${signed(p.pnl_200_risk.net)}${p.pnl_200_risk.final?'':' (so far)'}`:''}</div>
+      </div>
+      <${Ladder} p=${p}/>
+    </div>`}
+    <div style="margin-top:16px"><span class="small mute">Your capital (risk = 1% per trade)</span>
+      <div class="chips">${CAPS.map(v=>html`<button class="chip" key=${v} aria-pressed=${cap===v} onClick=${()=>setCap(v)}>${inr(v,0)}</button>`)}
+        <input inputmode="numeric" placeholder="Other ₹" value=${custom} aria-label="Other capital in rupees" onInput=${e=>{setCustom(e.target.value);const v=parseInt(e.target.value.replace(/\D/g,''),10);if(v>=1000)setCap(v)}}/></div></div>
+  </div></div>
+
+  ${p&&html`<div class="band" style="padding-top:0"><div class="wrap grid2">
+    <div><h2>Place these orders</h2><${Steps} p=${p} qty=${qty}/></div>
+    <div><h2>Other high-volume stocks</h2><p class="small mute" style="margin-top:-8px">For reference only. The rule is one trade, in the top stock.</p>
+      <table class="stack"><thead><tr><th>Stock</th><th class="n">Volume ×</th><th>Side</th><th class="n">Change</th><th class="n">9:30 price</th></tr></thead>
+      <tbody>${(latest.candidates||[]).map(r=>html`<tr key=${r.symbol}><td><b>${r.symbol}</b></td><td class="n">${num(r.relvol,1)}</td><td class=${r.side==='BUY'?'pos':'neg'}>${r.side}</td><td class="n">${r.change_pct!=null?num(r.change_pct)+'%':'—'}</td><td class="n">${num(r.price_930)}</td></tr>`)}</tbody></table></div>
+  </div></div>`}
+
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <div class="top"><h2 style="margin:0">Track record</h2><label class="small"><input type="checkbox" style="width:auto;min-height:0" checked=${showBt} onChange=${e=>setShowBt(e.target.checked)}/> Include backtest (29 Sep – 2 Dec 2026)</label></div>
+    <div class="stats"><div><span class="small mute">Trades</span><b>${hist.length}</b></div><div><span class="small mute">Win rate</span><b>${hist.length?Math.round(100*wins/hist.length)+'%':'—'}</b></div><div><span class="small mute">Net P&L at ${inr(risk,0)} risk</span><b class=${total>=0?'pos':'neg'}>${hist.length?signed(total):'—'}</b></div><div><span class="small mute">Worst drop</span><b>${hist.length?signed(dd):'—'}</b></div></div>
+    ${hist.length?html`<${Chart} pts=${pts}/>`:html`<p class="note">No completed trades yet.</p>`}
+    <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Date</th><th>Stock</th><th>Side</th><th class="n">Entry</th><th class="n">Stop</th><th class="n">Exit</th><th>How</th><th class="n">Net P&L</th><th>Source</th></tr></thead>
+      <tbody>${[...hist].reverse().slice(0,60).map(t=>html`<tr key=${t.date}><td>${t.date}</td><td><b>${t.symbol}</b></td><td class=${t.side==='BUY'?'pos':'neg'}>${t.side}</td><td class="n">${num(t.entry)}</td><td class="n">${num(t.stop)}</td><td class="n">${num(t.exit)}</td><td>${t.how==='stop'?'Stop':'3:20 close'}</td><td class=${'n '+(t.net>=0?'pos':'neg')}>${signed(t.net*scale)}</td><td class="mute">${t.source}</td></tr>`)}</tbody></table></div>
+    <p class="small mute">P&L is after Zerodha charges, scaled from ₹200 risk to your risk amount.</p>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap"><details><summary>The rules</summary><ol>
+    <li>At 9:30, pick the F&O stock (above ₹50) with the highest volume in 9:15–9:30 compared with its 14-day average.</li>
+    <li>If it's above its 9:15 open, buy only; if below, sell only.</li>
+    <li>Entry 5 paise beyond the 15-minute high (buy) or low (sell). Stop-loss at the middle of that candle.</li>
+    <li>Quantity = 1% of capital ÷ (entry − stop), with the position under 5× capital.</li>
+    <li>Cancel if not filled by 11:00. Exit at 3:20. One trade a day, no re-entry.</li></ol>
+    <p class="small mute">Scans use Yahoo Finance 5-minute data, which can be delayed or differ slightly from Kite: always check the levels on your Kite chart before ordering. Backtest on a short period only. Not financial advice.</p></details></div></div>
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+}
+</script>
+</body>
+</html>

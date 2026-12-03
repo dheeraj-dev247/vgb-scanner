@@ -1,0 +1,150 @@
+[
+ {
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03 16:28 IST",
+  "data_as_of": "15:30",
+  "rules": "Top relative-volume F&O stock at 9:30, 15-min breakout, stop at middle, exit 3:20",
+  "candidates": [
+   {
+    "symbol": "BHARATFORG",
+    "relvol": 4.69,
+    "side": "BUY",
+    "open": 1799.9,
+    "high": 1846.0,
+    "low": 1799.9,
+    "price_930": 1846.0,
+    "change_pct": 2.98
+   },
+   {
+    "symbol": "BEL",
+    "relvol": 3.3,
+    "side": "BUY",
+    "open": 421.45,
+    "high": 425.7,
+    "low": 421.45,
+    "price_930": 423.55,
+    "change_pct": 1.45
+   },
+   {
+    "symbol": "LUPIN",
+    "relvol": 2.52,
+    "side": "SELL",
+    "open": 2125.8,
+    "high": 2125.8,
+    "low": 2106.5,
+    "price_930": 2118.1,
+    "change_pct": -0.87
+   },
+   {
+    "symbol": "BIOCON",
+    "relvol": 2.41,
+    "side": "BUY",
+    "open": 367.2,
+    "high": 370.3,
+    "low": 365.65,
+    "price_930": 370.1,
+    "change_pct": 1.33
+   },
+   {
+    "symbol": "TECHM",
+    "relvol": 2.21,
+    "side": "SELL",
+    "open": 910.75,
+    "high": 913.8,
+    "low": 900.05,
+    "price_930": 903.45,
+    "change_pct": -0.34
+   },
+   {
+    "symbol": "CIPLA",
+    "relvol": 2.0,
+    "side": "BUY",
+    "open": 1437.9,
+    "high": 1451.2,
+    "low": 1433.7,
+    "price_930": 1450.7,
+    "change_pct": 1.22
+   },
+   {
+    "symbol": "MOTHERSON",
+    "relvol": 1.93,
+    "side": "BUY",
+    "open": 168.12,
+    "high": 170.96,
+    "low": 167.54,
+    "price_930": 170.95,
+    "change_pct": 2.06
+   },
+   {
+    "symbol": "TRENT",
+    "relvol": 1.82,
+    "side": "SELL",
+    "open": 3454.5,
+    "high": 3463.0,
+    "low": 3407.7,
+    "price_930": 3417.9,
+    "change_pct": -0.93
+   }
+  ],
+  "status": "stopped_out",
+  "pick": {
+   "symbol": "BHARATFORG",
+   "relvol": 4.69,
+   "side": "BUY",
+   "open": 1799.9,
+   "high": 1846.0,
+   "low": 1799.9,
+   "price_930": 1846.0,
+   "change_pct": 2.98,
+   "entry_trigger": 1846.05,
+   "entry_limit": 1847.9,
+   "stop": 1822.95,
+   "risk_per_share": 23.1,
+   "sizes": [
+    {
+     "risk": 100,
+     "capital": 10000,
+     "qty": 4,
+     "position_value": 7384,
+     "actual_risk": 92.4
+    },
+    {
+     "risk": 200,
+     "capital": 20000,
+     "qty": 8,
+     "position_value": 14768,
+     "actual_risk": 184.8
+    },
+    {
+     "risk": 500,
+     "capital": 50000,
+     "qty": 21,
+     "position_value": 38767,
+     "actual_risk": 485.1
+    },
+    {
+     "risk": 1000,
+     "capital": 100000,
+     "qty": 43,
+     "position_value": 79380,
+     "actual_risk": 993.3
+    }
+   ],
+   "last_price": 1835.0,
+   "status": "stopped_out",
+   "filled_at": 1848.0,
+   "entry_time": "09:35",
+   "pnl_200_risk": {
+    "qty": 8,
+    "price_used": 1822.95,
+    "gross": -200.4,
+    "net": -215.95,
+    "r_multiple": -1.08,
+    "final": true
+   },
+   "exit_price": 1822.95,
+   "exit_time": "09:55",
+   "exit_reason": "stop"
+  }
+ }
+]

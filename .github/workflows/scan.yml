@@ -1,0 +1,51 @@
+name: Daily scan
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Scan
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          pip install yfinance pandas numpy
+          python scan_today.py signals
+      - name: Commit signal
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "scan-bot"
+          git config user.email "actions@github.com"
+          git add signals/
+          git commit -m "Scan $(date -u +%F_%H%M)" || exit 0
+          git pull --rebase && git push
+      - name: Build site
+        run: |
+          mkdir -p _site/signals
+          cp site/index.html _site/
+          cp signals/days.json signals/backtest.json _site/signals/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: _site}
+      - id: deploy
+        uses: actions/deploy-pages@v4
