@@ -120,10 +120,10 @@ function Chart({pts}){
 
 
 function DayByDay({items,scale,onClose}){
-  const [i,setI]=useState(items.length-1),[play,setPlay]=useState(false),[mode,setMode]=useState('table');
-  const n=items.length,clamp=v=>Math.max(0,Math.min(n-1,v));
-  useEffect(()=>{if(!play)return;if(i>=n-1){setPlay(false);return}const t=setTimeout(()=>setI(v=>clamp(v+1)),1400);return()=>clearTimeout(t)},[play,i,n]);
-  useEffect(()=>{const k=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')setI(v=>clamp(v+1));if(e.key==='ArrowLeft')setI(v=>clamp(v-1));if(e.key==='Escape')onClose()};window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k)},[n]);
+  const [i0,setI]=useState(-1),[play,setPlay]=useState(false),[mode,setMode]=useState('table');
+  const n=items.length,clamp=v=>Math.max(0,Math.min(n-1,v)),i=(i0>=0&&i0<n)?i0:n-1;
+  useEffect(()=>{if(!play)return;if(i>=n-1){setPlay(false);return}const t=setTimeout(()=>setI(()=>clamp(i+1)),1400);return()=>clearTimeout(t)},[play,i,n]);
+  useEffect(()=>{const k=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')setI(()=>clamp(i+1));if(e.key==='ArrowLeft')setI(()=>clamp(i-1));if(e.key==='Escape')onClose()};window.addEventListener('keydown',k);return()=>window.removeEventListener('keydown',k)},[n,i]);
   if(!n)return html`<div class="note">No days to show yet.</div>`;
   const t=items[i];let run=0;for(let j=0;j<=i;j++)run+=(items[j].net||0)*scale;
   const traded=t.entry!=null&&t.exit!=null,net=(t.net||0)*scale;
@@ -132,7 +132,7 @@ function DayByDay({items,scale,onClose}){
   const tabs=html`<div class="chips" role="tablist" style=${{margin:'0 0 12px'}}>
       <button class="chip" role="tab" aria-pressed=${mode==='table'} onClick=${()=>{setPlay(false);setMode('table')}}>Table</button>
       <button class="chip" role="tab" aria-pressed=${mode==='card'} onClick=${()=>setMode('card')}>One day at a time</button>
-      <button class="chip" onClick=${onClose}>Close</button></div>`;
+      </div>`;
   if(mode==='table')return html`<section class="replay" aria-label="Every day in order">${tabs}
     <div class="scroll"><table class="seqt"><thead><tr><th class="n">#</th><th>Date</th><th>Stock</th><th class="n">P&L</th><th class="n">Total</th><th>Side</th><th>Result</th><th class="n">Entry</th><th class="n">Stop</th><th class="n">Exit</th><th class="n">Vol ×</th></tr></thead>
     <tbody>${rows.map(r=>html`<tr key=${r.date} class=${r.j===i?'cur':''} onClick=${()=>{setI(r.j);setMode('card')}} style=${{cursor:'pointer'}}>
@@ -167,7 +167,7 @@ function DayByDay({items,scale,onClose}){
 function App(){
   const {days,backtest,loading,err,slow}=useDb();
   const [cap,setCap]=useState(()=>load('vgb-cap',20000)),[custom,setCustom]=useState('');
-  const [showBt,setShowBt]=useState(()=>load('vgb-bt',true)),[seq,setSeq]=useState(false);
+  const [showBt,setShowBt]=useState(()=>load('vgb-bt',true)),[seq,setSeq]=useState(true);
   useEffect(()=>save('vgb-cap',cap),[cap]);useEffect(()=>save('vgb-bt',showBt),[showBt]);
   const latest=days[0],today=todayIST(),isToday=latest&&latest.date===today,p=latest&&latest.pick;
   const risk=cap/100,qty=p&&p.risk_per_share>0?Math.floor(Math.min(risk/p.risk_per_share,cap*5/p.entry_trigger)):0;
@@ -213,13 +213,11 @@ function App(){
   </div></div>`}
 
   <div class="band" style=${{paddingTop:'0'}}><div class="wrap">
-    <div class="top"><h2 style=${{margin:'0'}}>Track record</h2><button onClick=${()=>setSeq(!seq)} aria-expanded=${seq}>${seq?'Hide day by day':'▶ Every day in order'}</button><label class="small"><input type="checkbox" style=${{width:'auto',minHeight:'0'}} checked=${showBt} onChange=${e=>setShowBt(e.target.checked)}/> Include backtest (29 Sep – 2 Dec 2026)</label></div>
+    <div class="top"><h2 style=${{margin:'0'}}>Track record</h2><button onClick=${()=>setSeq(!seq)} aria-expanded=${seq}>${seq?'Hide table':'Show every day'}</button><label class="small"><input type="checkbox" style=${{width:'auto',minHeight:'0'}} checked=${showBt} onChange=${e=>setShowBt(e.target.checked)}/> Include backtest (29 Sep – 2 Dec 2026)</label></div>
     ${seq&&html`<${DayByDay} items=${seqItems} scale=${scale} onClose=${()=>setSeq(false)}/>`}
     <div class="stats"><div><span class="small mute">Trades</span><b>${hist.length}</b></div><div><span class="small mute">Win rate</span><b>${hist.length?Math.round(100*wins/hist.length)+'%':'—'}</b></div><div><span class="small mute">Net P&L at ${inr(risk,0)} risk</span><b class=${total>=0?'pos':'neg'}>${hist.length?signed(total):'—'}</b></div><div><span class="small mute">Worst drop</span><b>${hist.length?signed(dd):'—'}</b></div></div>
     ${hist.length?html`<${Chart} pts=${pts}/>`:html`<p class="note">No completed trades yet.</p>`}
-    <div class="scroll" style=${{marginTop:'16px'}}><table class="stack"><thead><tr><th>Date</th><th>Stock</th><th>Side</th><th class="n">Entry</th><th class="n">Stop</th><th class="n">Exit</th><th>How</th><th class="n">Net P&L</th><th>Source</th></tr></thead>
-      <tbody>${[...hist].reverse().slice(0,60).map(t=>html`<tr key=${t.date}><td>${t.date}</td><td><b>${t.symbol}</b></td><td class=${t.side==='BUY'?'pos':'neg'}>${t.side}</td><td class="n">${num(t.entry)}</td><td class="n">${num(t.stop)}</td><td class="n">${num(t.exit)}</td><td>${t.how==='stop'?'Stop':'3:20 close'}</td><td class=${'n '+(t.net>=0?'pos':'neg')}>${signed(t.net*scale)}</td><td class="mute">${t.source}</td></tr>`)}</tbody></table></div>
-    <p class="small mute">P&L is after Zerodha charges, scaled from ₹200 risk to your risk amount.</p>
+    <p class="small mute">P&L is after Zerodha charges, scaled from ₹200 risk to your risk amount. Page version: 3 Dec 2026, 8:30 pm.</p>
   </div></div>
 
   <div class="band" style=${{paddingTop:'0'}}><div class="wrap"><details><summary>The rules</summary><ol>
