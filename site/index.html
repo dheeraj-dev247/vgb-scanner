@@ -85,7 +85,7 @@ function Ladder({p}){
   const lv=[{k:'high',l:'Range high',v:p.high},{k:p.side==='BUY'?'entry key':'',l:p.side==='BUY'?'Buy above':'',v:p.side==='BUY'?p.entry_trigger:null},{k:'stop key',l:'Stop (middle)',v:p.stop},{k:p.side==='SELL'?'entry key':'',l:p.side==='SELL'?'Sell below':'',v:p.side==='SELL'?p.entry_trigger:null},{k:'low',l:'Range low',v:p.low}].filter(r=>r.v!=null);
   const lo=Math.min(p.low,p.last_price??p.low),hi=Math.max(p.high,p.last_price??p.high),pct=v=>hi>lo?((v-lo)/(hi-lo))*100:50;
   return html`<div class="ladder" aria-label="Price levels">
-    <p class="small mute" style="margin:0 0 6px">9:15–9:30 range and today's levels</p>
+    <p class="small mute" style=${{margin:'0 0 6px'}}>9:15–9:30 range and today's levels</p>
     ${lv.map(r=>html`<div class=${'rung '+r.k} key=${r.l}><span class="l">${r.l}</span><div class="bar"></div><span class="p">${num(r.v)}</span></div>`)}
     ${p.last_price!=null&&html`<div class="rung"><span class="l">Last price</span><div class="bar"><span class="mark" style=${{left:pct(p.last_price)+'%'}} title="Position within the day's levels"></span></div><span class="p">${num(p.last_price)}</span></div>`}
   </div>`;
@@ -131,7 +131,7 @@ function App(){
 
   return html`<div>
   <div class="band"><div class="wrap">
-    <div class="top"><h1>${isToday?"Today's pick":'Latest pick'}${latest?html` <span class="mute" style="font-size:.55em">${latest.date}</span>`:''}</h1>
+    <div class="top"><h1>${isToday?"Today's pick":'Latest pick'}${latest?html` <span class="mute" style=${{fontSize:'.55em'}}>${latest.date}</span>`:''}</h1>
       <span class="small mute">${latest?`Scanned ${latest.generated_at} · data to ${latest.data_as_of}`:''}</span></div>
     ${loading&&html`<p class="note">${slow?'The scan data can’t be reached yet. Check your connection.':'Loading scans…'}</p>`}
     ${err&&html`<p class="note">${err}</p>`}
@@ -140,7 +140,7 @@ function App(){
     ${latest&&!p&&html`<p class="note">${STATUS[latest.status]||latest.status}. ${latest.message||''}</p>`}
     ${p&&html`<div class="hero">
       <div class="ticket">
-        <div><span class="side">${p.side}</span> <span class="small" style="margin-left:8px">Volume ${num(p.relvol,1)}× normal · ${p.change_pct!=null?(p.change_pct>0?'+':'')+num(p.change_pct)+'% today':''}</span></div>
+        <div><span class="side">${p.side}</span> <span class="small" style=${{marginLeft:'8px'}}>Volume ${num(p.relvol,1)}× normal · ${p.change_pct!=null?(p.change_pct>0?'+':'')+num(p.change_pct)+'% today':''}</span></div>
         <div class="big sym">${p.symbol}</div>
         <div class="status">${STATUS[p.status]||p.status}${p.entry_time?` · entered ${p.entry_time} at ${num(p.filled_at)}`:''}${p.exit_time?` · exited ${p.exit_time} at ${num(p.exit_price)}`:''}</div>
         <div class="kv"><div><span>${p.side==='BUY'?'Buy above':'Sell below'}</span><b>${num(p.entry_trigger)}</b></div><div><span>Stop-loss</span><b>${num(p.stop)}</b></div><div><span>Quantity</span><b>${qty}</b></div></div>
@@ -148,28 +148,28 @@ function App(){
       </div>
       <${Ladder} p=${p}/>
     </div>`}
-    <div style="margin-top:16px"><span class="small mute">Your capital (risk = 1% per trade)</span>
+    <div style=${{marginTop:'16px'}}><span class="small mute">Your capital (risk = 1% per trade)</span>
       <div class="chips">${CAPS.map(v=>html`<button class="chip" key=${v} aria-pressed=${cap===v} onClick=${()=>setCap(v)}>${inr(v,0)}</button>`)}
         <input inputmode="numeric" placeholder="Other ₹" value=${custom} aria-label="Other capital in rupees" onInput=${e=>{setCustom(e.target.value);const v=parseInt(e.target.value.replace(/\D/g,''),10);if(v>=1000)setCap(v)}}/></div></div>
   </div></div>
 
-  ${p&&html`<div class="band" style="padding-top:0"><div class="wrap grid2">
+  ${p&&html`<div class="band" style=${{paddingTop:'0'}}><div class="wrap grid2">
     <div><h2>Place these orders</h2><${Steps} p=${p} qty=${qty}/></div>
-    <div><h2>Other high-volume stocks</h2><p class="small mute" style="margin-top:-8px">For reference only. The rule is one trade, in the top stock.</p>
+    <div><h2>Other high-volume stocks</h2><p class="small mute" style=${{marginTop:'-8px'}}>For reference only. The rule is one trade, in the top stock.</p>
       <table class="stack"><thead><tr><th>Stock</th><th class="n">Volume ×</th><th>Side</th><th class="n">Change</th><th class="n">9:30 price</th></tr></thead>
       <tbody>${(latest.candidates||[]).map(r=>html`<tr key=${r.symbol}><td><b>${r.symbol}</b></td><td class="n">${num(r.relvol,1)}</td><td class=${r.side==='BUY'?'pos':'neg'}>${r.side}</td><td class="n">${r.change_pct!=null?num(r.change_pct)+'%':'—'}</td><td class="n">${num(r.price_930)}</td></tr>`)}</tbody></table></div>
   </div></div>`}
 
-  <div class="band" style="padding-top:0"><div class="wrap">
-    <div class="top"><h2 style="margin:0">Track record</h2><label class="small"><input type="checkbox" style="width:auto;min-height:0" checked=${showBt} onChange=${e=>setShowBt(e.target.checked)}/> Include backtest (29 Sep – 2 Dec 2026)</label></div>
+  <div class="band" style=${{paddingTop:'0'}}><div class="wrap">
+    <div class="top"><h2 style=${{margin:'0'}}>Track record</h2><label class="small"><input type="checkbox" style=${{width:'auto',minHeight:'0'}} checked=${showBt} onChange=${e=>setShowBt(e.target.checked)}/> Include backtest (29 Sep – 2 Dec 2026)</label></div>
     <div class="stats"><div><span class="small mute">Trades</span><b>${hist.length}</b></div><div><span class="small mute">Win rate</span><b>${hist.length?Math.round(100*wins/hist.length)+'%':'—'}</b></div><div><span class="small mute">Net P&L at ${inr(risk,0)} risk</span><b class=${total>=0?'pos':'neg'}>${hist.length?signed(total):'—'}</b></div><div><span class="small mute">Worst drop</span><b>${hist.length?signed(dd):'—'}</b></div></div>
     ${hist.length?html`<${Chart} pts=${pts}/>`:html`<p class="note">No completed trades yet.</p>`}
-    <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Date</th><th>Stock</th><th>Side</th><th class="n">Entry</th><th class="n">Stop</th><th class="n">Exit</th><th>How</th><th class="n">Net P&L</th><th>Source</th></tr></thead>
+    <div class="scroll" style=${{marginTop:'16px'}}><table class="stack"><thead><tr><th>Date</th><th>Stock</th><th>Side</th><th class="n">Entry</th><th class="n">Stop</th><th class="n">Exit</th><th>How</th><th class="n">Net P&L</th><th>Source</th></tr></thead>
       <tbody>${[...hist].reverse().slice(0,60).map(t=>html`<tr key=${t.date}><td>${t.date}</td><td><b>${t.symbol}</b></td><td class=${t.side==='BUY'?'pos':'neg'}>${t.side}</td><td class="n">${num(t.entry)}</td><td class="n">${num(t.stop)}</td><td class="n">${num(t.exit)}</td><td>${t.how==='stop'?'Stop':'3:20 close'}</td><td class=${'n '+(t.net>=0?'pos':'neg')}>${signed(t.net*scale)}</td><td class="mute">${t.source}</td></tr>`)}</tbody></table></div>
     <p class="small mute">P&L is after Zerodha charges, scaled from ₹200 risk to your risk amount.</p>
   </div></div>
 
-  <div class="band" style="padding-top:0"><div class="wrap"><details><summary>The rules</summary><ol>
+  <div class="band" style=${{paddingTop:'0'}}><div class="wrap"><details><summary>The rules</summary><ol>
     <li>At 9:30, pick the F&O stock (above ₹50) with the highest volume in 9:15–9:30 compared with its 14-day average.</li>
     <li>If it's above its 9:15 open, buy only; if below, sell only.</li>
     <li>Entry 5 paise beyond the 15-minute high (buy) or low (sell). Stop-loss at the middle of that candle.</li>
