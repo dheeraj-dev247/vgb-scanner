@@ -1,7 +1,7 @@
 [
  {
   "date": "2026-12-03",
-  "generated_at": "2026-12-03 16:28 IST",
+  "generated_at": "2026-12-03 18:26 IST",
   "data_as_of": "15:30",
   "rules": "Top relative-volume F&O stock at 9:30, 15-min breakout, stop at middle, exit 3:20",
   "candidates": [
