@@ -1,8 +1,8 @@
 [
  {
   "date": "2026-12-04",
-  "generated_at": "2026-12-04 09:32 IST",
-  "data_as_of": "09:35",
+  "generated_at": "2026-12-04 09:58 IST",
+  "data_as_of": "10:00",
   "rules": "Top relative-volume F&O stock at 9:30, 15-min breakout, stop at middle, exit 3:20",
   "candidates": [
    {
@@ -130,7 +130,7 @@
      "actual_risk": 993.6
     }
    ],
-   "last_price": 2208.3,
+   "last_price": 2186.2,
    "status": "waiting_for_breakout"
   }
  },
