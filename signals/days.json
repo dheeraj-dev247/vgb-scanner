@@ -1,5 +1,140 @@
 [
  {
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04 09:32 IST",
+  "data_as_of": "09:35",
+  "rules": "Top relative-volume F&O stock at 9:30, 15-min breakout, stop at middle, exit 3:20",
+  "candidates": [
+   {
+    "symbol": "HINDUNILVR",
+    "relvol": 5.92,
+    "side": "BUY",
+    "open": 2161.8,
+    "high": 2216.9,
+    "low": 2161.8,
+    "price_930": 2211.5,
+    "change_pct": 2.03
+   },
+   {
+    "symbol": "HCLTECH",
+    "relvol": 4.91,
+    "side": "BUY",
+    "open": 1393.9,
+    "high": 1424.6,
+    "low": 1393.9,
+    "price_930": 1414.8,
+    "change_pct": 2.63
+   },
+   {
+    "symbol": "TECHM",
+    "relvol": 4.33,
+    "side": "BUY",
+    "open": 905.35,
+    "high": 918.95,
+    "low": 905.35,
+    "price_930": 913.2,
+    "change_pct": 1.9
+   },
+   {
+    "symbol": "IDFCFIRSTB",
+    "relvol": 3.92,
+    "side": "SELL",
+    "open": 86.38,
+    "high": 86.38,
+    "low": 85.22,
+    "price_930": 86.1,
+    "change_pct": 0.9
+   },
+   {
+    "symbol": "INDIGO",
+    "relvol": 3.57,
+    "side": "SELL",
+    "open": 5616.5,
+    "high": 5634.0,
+    "low": 5545.0,
+    "price_930": 5567.0,
+    "change_pct": 1.24
+   },
+   {
+    "symbol": "DIVISLAB",
+    "relvol": 3.23,
+    "side": "BUY",
+    "open": 12675.0,
+    "high": 12793.0,
+    "low": 12651.0,
+    "price_930": 12774.0,
+    "change_pct": 1.38
+   },
+   {
+    "symbol": "UNIONBANK",
+    "relvol": 3.19,
+    "side": "SELL",
+    "open": 206.94,
+    "high": 207.15,
+    "low": 205.25,
+    "price_930": 206.18,
+    "change_pct": -0.61
+   },
+   {
+    "symbol": "WIPRO",
+    "relvol": 3.16,
+    "side": "BUY",
+    "open": 192.0,
+    "high": 193.5,
+    "low": 191.71,
+    "price_930": 192.29,
+    "change_pct": 0.91
+   }
+  ],
+  "status": "waiting_for_breakout",
+  "pick": {
+   "symbol": "HINDUNILVR",
+   "relvol": 5.92,
+   "side": "BUY",
+   "open": 2161.8,
+   "high": 2216.9,
+   "low": 2161.8,
+   "price_930": 2211.5,
+   "change_pct": 2.03,
+   "entry_trigger": 2216.95,
+   "entry_limit": 2219.17,
+   "stop": 2189.35,
+   "risk_per_share": 27.6,
+   "sizes": [
+    {
+     "risk": 100,
+     "capital": 10000,
+     "qty": 3,
+     "position_value": 6651,
+     "actual_risk": 82.8
+    },
+    {
+     "risk": 200,
+     "capital": 20000,
+     "qty": 7,
+     "position_value": 15519,
+     "actual_risk": 193.2
+    },
+    {
+     "risk": 500,
+     "capital": 50000,
+     "qty": 18,
+     "position_value": 39905,
+     "actual_risk": 496.8
+    },
+    {
+     "risk": 1000,
+     "capital": 100000,
+     "qty": 36,
+     "position_value": 79810,
+     "actual_risk": 993.6
+    }
+   ],
+   "last_price": 2208.3,
+   "status": "waiting_for_breakout"
+  }
+ },
+ {
   "date": "2026-12-03",
   "generated_at": "2026-12-03 20:06 IST",
   "data_as_of": "15:30",
