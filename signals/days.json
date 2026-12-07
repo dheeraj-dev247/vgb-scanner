@@ -1,5 +1,140 @@
 [
  {
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07 09:32 IST",
+  "data_as_of": "09:35",
+  "rules": "Top relative-volume F&O stock at 9:30, 15-min breakout, stop at middle, exit 3:20",
+  "candidates": [
+   {
+    "symbol": "GAIL",
+    "relvol": 6.25,
+    "side": "SELL",
+    "open": 195.85,
+    "high": 198.14,
+    "low": 193.51,
+    "price_930": 194.43,
+    "change_pct": 1.12
+   },
+   {
+    "symbol": "TCS",
+    "relvol": 5.42,
+    "side": "BUY",
+    "open": 2571.4,
+    "high": 2625.3,
+    "low": 2571.4,
+    "price_930": 2612.8,
+    "change_pct": 2.62
+   },
+   {
+    "symbol": "WIPRO",
+    "relvol": 4.56,
+    "side": "BUY",
+    "open": 196.51,
+    "high": 201.05,
+    "low": 196.51,
+    "price_930": 200.62,
+    "change_pct": 2.62
+   },
+   {
+    "symbol": "INFY",
+    "relvol": 4.43,
+    "side": "BUY",
+    "open": 1188.0,
+    "high": 1209.5,
+    "low": 1188.0,
+    "price_930": 1207.6,
+    "change_pct": 3.1
+   },
+   {
+    "symbol": "HCLTECH",
+    "relvol": 4.37,
+    "side": "BUY",
+    "open": 1456.7,
+    "high": 1479.7,
+    "low": 1456.3,
+    "price_930": 1473.0,
+    "change_pct": 2.38
+   },
+   {
+    "symbol": "TECHM",
+    "relvol": 4.12,
+    "side": "BUY",
+    "open": 922.9,
+    "high": 940.55,
+    "low": 921.5,
+    "price_930": 938.45,
+    "change_pct": 2.69
+   },
+   {
+    "symbol": "MPHASIS",
+    "relvol": 3.72,
+    "side": "BUY",
+    "open": 2378.0,
+    "high": 2446.5,
+    "low": 2378.0,
+    "price_930": 2441.4,
+    "change_pct": 3.1
+   },
+   {
+    "symbol": "DRREDDY",
+    "relvol": 3.67,
+    "side": "BUY",
+    "open": 1394.9,
+    "high": 1416.5,
+    "low": 1394.4,
+    "price_930": 1414.9,
+    "change_pct": 2.26
+   }
+  ],
+  "status": "waiting_for_breakout",
+  "pick": {
+   "symbol": "GAIL",
+   "relvol": 6.25,
+   "side": "SELL",
+   "open": 195.85,
+   "high": 198.14,
+   "low": 193.51,
+   "price_930": 194.43,
+   "change_pct": 1.12,
+   "entry_trigger": 193.46,
+   "entry_limit": 193.27,
+   "stop": 195.8,
+   "risk_per_share": 2.34,
+   "sizes": [
+    {
+     "risk": 100,
+     "capital": 10000,
+     "qty": 42,
+     "position_value": 8125,
+     "actual_risk": 98.28
+    },
+    {
+     "risk": 200,
+     "capital": 20000,
+     "qty": 85,
+     "position_value": 16444,
+     "actual_risk": 198.9
+    },
+    {
+     "risk": 500,
+     "capital": 50000,
+     "qty": 213,
+     "position_value": 41207,
+     "actual_risk": 498.42
+    },
+    {
+     "risk": 1000,
+     "capital": 100000,
+     "qty": 427,
+     "position_value": 82607,
+     "actual_risk": 999.18
+    }
+   ],
+   "last_price": 194.54,
+   "status": "waiting_for_breakout"
+  }
+ },
+ {
   "date": "2026-12-04",
   "generated_at": "2026-12-04 15:39 IST",
   "data_as_of": "15:30",
