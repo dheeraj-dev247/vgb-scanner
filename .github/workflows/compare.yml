@@ -1,0 +1,31 @@
+name: Compare entries
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [entry-comparison]
+    paths: ["compare_entries.py", ".github/workflows/compare.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Run comparison
+        run: |
+          pip install yfinance pandas numpy
+          mkdir -p results
+          python compare_entries.py results 58 | tee results/summary.txt
+      - name: Save results to the branch
+        run: |
+          git config user.name "scan-bot"
+          git config user.email "actions@github.com"
+          git add results/
+          git commit -m "Entry comparison results [skip ci]" || exit 0
+          git pull --rebase && git push
