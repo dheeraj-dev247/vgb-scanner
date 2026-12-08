@@ -1,135 +1,135 @@
 {
-  "date": "2026-12-07",
-  "generated_at": "2026-12-07 15:39 IST",
-  "data_as_of": "15:30",
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08 09:32 IST",
+  "data_as_of": "09:35",
   "rules": "Top relative-volume F&O stock at 9:30, 15-min breakout, stop at middle, exit 3:20",
   "candidates": [
     {
-      "symbol": "WIPRO",
-      "relvol": 3.16,
-      "side": "BUY",
-      "open": 196.51,
-      "high": 201.05,
-      "low": 196.51,
-      "price_930": 200.62,
-      "change_pct": 2.62
+      "symbol": "BHARATFORG",
+      "relvol": 45.17,
+      "side": "SELL",
+      "open": 1974.1,
+      "high": 1987.5,
+      "low": 1930.0,
+      "price_930": 1950.9,
+      "change_pct": 6.08
     },
     {
-      "symbol": "TCS",
-      "relvol": 3.04,
-      "side": "BUY",
-      "open": 2571.4,
-      "high": 2625.3,
-      "low": 2571.4,
-      "price_930": 2612.8,
-      "change_pct": 2.62
+      "symbol": "BEL",
+      "relvol": 10.13,
+      "side": "SELL",
+      "open": 409.7,
+      "high": 410.4,
+      "low": 404.5,
+      "price_930": 404.5,
+      "change_pct": -3.35
     },
     {
-      "symbol": "INFY",
-      "relvol": 2.92,
+      "symbol": "GODREJPROP",
+      "relvol": 8.89,
       "side": "BUY",
-      "open": 1188.0,
-      "high": 1209.5,
-      "low": 1188.0,
-      "price_930": 1207.6,
-      "change_pct": 3.1
+      "open": 1835.1,
+      "high": 1878.2,
+      "low": 1835.1,
+      "price_930": 1852.1,
+      "change_pct": 3.35
     },
     {
       "symbol": "TECHM",
-      "relvol": 2.64,
-      "side": "BUY",
-      "open": 922.9,
-      "high": 940.55,
-      "low": 921.5,
-      "price_930": 938.45,
-      "change_pct": 2.69
+      "relvol": 7.46,
+      "side": "SELL",
+      "open": 953.45,
+      "high": 953.45,
+      "low": 926.25,
+      "price_930": 932.95,
+      "change_pct": -3.02
     },
     {
-      "symbol": "HCLTECH",
-      "relvol": 2.5,
+      "symbol": "CHOLAFIN",
+      "relvol": 5.72,
       "side": "BUY",
-      "open": 1456.7,
-      "high": 1479.7,
-      "low": 1456.3,
-      "price_930": 1473.0,
-      "change_pct": 2.38
+      "open": 1717.1,
+      "high": 1770.8,
+      "low": 1717.1,
+      "price_930": 1770.7,
+      "change_pct": 3.55
     },
     {
-      "symbol": "OFSS",
-      "relvol": 2.39,
-      "side": "BUY",
-      "open": 9485.0,
-      "high": 9665.0,
-      "low": 9485.0,
-      "price_930": 9612.5,
-      "change_pct": 1.69
+      "symbol": "POWERGRID",
+      "relvol": 4.08,
+      "side": "SELL",
+      "open": 264.3,
+      "high": 265.05,
+      "low": 263.5,
+      "price_930": 263.85,
+      "change_pct": -0.25
     },
     {
       "symbol": "MPHASIS",
-      "relvol": 2.35,
-      "side": "BUY",
-      "open": 2378.0,
-      "high": 2446.5,
-      "low": 2378.0,
-      "price_930": 2441.4,
-      "change_pct": 3.1
+      "relvol": 4.05,
+      "side": "SELL",
+      "open": 2437.7,
+      "high": 2449.7,
+      "low": 2398.6,
+      "price_930": 2422.0,
+      "change_pct": -1.18
     },
     {
-      "symbol": "DRREDDY",
-      "relvol": 2.26,
+      "symbol": "GRASIM",
+      "relvol": 4.01,
       "side": "BUY",
-      "open": 1394.9,
-      "high": 1416.5,
-      "low": 1394.4,
-      "price_930": 1414.9,
-      "change_pct": 2.26
+      "open": 3091.8,
+      "high": 3142.9,
+      "low": 3091.8,
+      "price_930": 3130.3,
+      "change_pct": 1.63
     }
   ],
-  "status": "cancelled_no_breakout",
+  "status": "waiting_for_breakout",
   "pick": {
-    "symbol": "WIPRO",
-    "relvol": 3.16,
-    "side": "BUY",
-    "open": 196.51,
-    "high": 201.05,
-    "low": 196.51,
-    "price_930": 200.62,
-    "change_pct": 2.62,
-    "entry_trigger": 201.1,
-    "entry_limit": 201.3,
-    "stop": 198.8,
-    "risk_per_share": 2.3,
+    "symbol": "BHARATFORG",
+    "relvol": 45.17,
+    "side": "SELL",
+    "open": 1974.1,
+    "high": 1987.5,
+    "low": 1930.0,
+    "price_930": 1950.9,
+    "change_pct": 6.08,
+    "entry_trigger": 1929.95,
+    "entry_limit": 1928.02,
+    "stop": 1958.75,
+    "risk_per_share": 28.8,
     "sizes": [
       {
         "risk": 100,
         "capital": 10000,
-        "qty": 43,
-        "position_value": 8647,
-        "actual_risk": 98.9
+        "qty": 3,
+        "position_value": 5790,
+        "actual_risk": 86.4
       },
       {
         "risk": 200,
         "capital": 20000,
-        "qty": 86,
-        "position_value": 17295,
-        "actual_risk": 197.8
+        "qty": 6,
+        "position_value": 11580,
+        "actual_risk": 172.8
       },
       {
         "risk": 500,
         "capital": 50000,
-        "qty": 217,
-        "position_value": 43639,
-        "actual_risk": 499.1
+        "qty": 17,
+        "position_value": 32809,
+        "actual_risk": 489.6
       },
       {
         "risk": 1000,
         "capital": 100000,
-        "qty": 434,
-        "position_value": 87277,
-        "actual_risk": 998.2
+        "qty": 34,
+        "position_value": 65618,
+        "actual_risk": 979.2
       }
     ],
-    "last_price": 201.15,
-    "status": "cancelled_no_breakout"
+    "last_price": 1966.9,
+    "status": "waiting_for_breakout"
   }
 }

@@ -1,5 +1,140 @@
 [
  {
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08 09:32 IST",
+  "data_as_of": "09:35",
+  "rules": "Top relative-volume F&O stock at 9:30, 15-min breakout, stop at middle, exit 3:20",
+  "candidates": [
+   {
+    "symbol": "BHARATFORG",
+    "relvol": 45.17,
+    "side": "SELL",
+    "open": 1974.1,
+    "high": 1987.5,
+    "low": 1930.0,
+    "price_930": 1950.9,
+    "change_pct": 6.08
+   },
+   {
+    "symbol": "BEL",
+    "relvol": 10.13,
+    "side": "SELL",
+    "open": 409.7,
+    "high": 410.4,
+    "low": 404.5,
+    "price_930": 404.5,
+    "change_pct": -3.35
+   },
+   {
+    "symbol": "GODREJPROP",
+    "relvol": 8.89,
+    "side": "BUY",
+    "open": 1835.1,
+    "high": 1878.2,
+    "low": 1835.1,
+    "price_930": 1852.1,
+    "change_pct": 3.35
+   },
+   {
+    "symbol": "TECHM",
+    "relvol": 7.46,
+    "side": "SELL",
+    "open": 953.45,
+    "high": 953.45,
+    "low": 926.25,
+    "price_930": 932.95,
+    "change_pct": -3.02
+   },
+   {
+    "symbol": "CHOLAFIN",
+    "relvol": 5.72,
+    "side": "BUY",
+    "open": 1717.1,
+    "high": 1770.8,
+    "low": 1717.1,
+    "price_930": 1770.7,
+    "change_pct": 3.55
+   },
+   {
+    "symbol": "POWERGRID",
+    "relvol": 4.08,
+    "side": "SELL",
+    "open": 264.3,
+    "high": 265.05,
+    "low": 263.5,
+    "price_930": 263.85,
+    "change_pct": -0.25
+   },
+   {
+    "symbol": "MPHASIS",
+    "relvol": 4.05,
+    "side": "SELL",
+    "open": 2437.7,
+    "high": 2449.7,
+    "low": 2398.6,
+    "price_930": 2422.0,
+    "change_pct": -1.18
+   },
+   {
+    "symbol": "GRASIM",
+    "relvol": 4.01,
+    "side": "BUY",
+    "open": 3091.8,
+    "high": 3142.9,
+    "low": 3091.8,
+    "price_930": 3130.3,
+    "change_pct": 1.63
+   }
+  ],
+  "status": "waiting_for_breakout",
+  "pick": {
+   "symbol": "BHARATFORG",
+   "relvol": 45.17,
+   "side": "SELL",
+   "open": 1974.1,
+   "high": 1987.5,
+   "low": 1930.0,
+   "price_930": 1950.9,
+   "change_pct": 6.08,
+   "entry_trigger": 1929.95,
+   "entry_limit": 1928.02,
+   "stop": 1958.75,
+   "risk_per_share": 28.8,
+   "sizes": [
+    {
+     "risk": 100,
+     "capital": 10000,
+     "qty": 3,
+     "position_value": 5790,
+     "actual_risk": 86.4
+    },
+    {
+     "risk": 200,
+     "capital": 20000,
+     "qty": 6,
+     "position_value": 11580,
+     "actual_risk": 172.8
+    },
+    {
+     "risk": 500,
+     "capital": 50000,
+     "qty": 17,
+     "position_value": 32809,
+     "actual_risk": 489.6
+    },
+    {
+     "risk": 1000,
+     "capital": 100000,
+     "qty": 34,
+     "position_value": 65618,
+     "actual_risk": 979.2
+    }
+   ],
+   "last_price": 1966.9,
+   "status": "waiting_for_breakout"
+  }
+ },
+ {
   "date": "2026-12-07",
   "generated_at": "2026-12-07 15:39 IST",
   "data_as_of": "15:30",
