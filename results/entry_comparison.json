@@ -10,9 +10,9 @@
     "exit": "close",
     "days": 44,
     "trades": 26,
-    "win_rate": 69.2,
-    "avg_r": 1.126,
-    "total_net_rs": 5113.0,
+    "win_rate": 65.4,
+    "avg_r": 1.001,
+    "total_net_rs": 4606.0,
     "worst_day_rs": -262.0,
     "max_drawdown_rs": -480.0
    },
@@ -21,9 +21,9 @@
     "exit": "tgt1",
     "days": 44,
     "trades": 26,
-    "win_rate": 76.9,
-    "avg_r": 0.546,
-    "total_net_rs": 2153.0,
+    "win_rate": 73.1,
+    "avg_r": 0.469,
+    "total_net_rs": 1818.0,
     "worst_day_rs": -262.0,
     "max_drawdown_rs": -506.0
    },
@@ -32,9 +32,9 @@
     "exit": "tgt2",
     "days": 44,
     "trades": 26,
-    "win_rate": 69.2,
-    "avg_r": 0.83,
-    "total_net_rs": 3584.0,
+    "win_rate": 65.4,
+    "avg_r": 0.715,
+    "total_net_rs": 3112.0,
     "worst_day_rs": -262.0,
     "max_drawdown_rs": -480.0
    },
@@ -43,9 +43,9 @@
     "exit": "be",
     "days": 44,
     "trades": 26,
-    "win_rate": 57.7,
-    "avg_r": 1.065,
-    "total_net_rs": 4770.0,
+    "win_rate": 53.8,
+    "avg_r": 0.939,
+    "total_net_rs": 4263.0,
     "worst_day_rs": -262.0,
     "max_drawdown_rs": -543.0
    },
@@ -54,88 +54,88 @@
     "exit": "close",
     "days": 44,
     "trades": 44,
-    "win_rate": 50.0,
-    "avg_r": 0.296,
-    "total_net_rs": 1745.0,
+    "win_rate": 47.7,
+    "avg_r": 0.231,
+    "total_net_rs": 1363.0,
     "worst_day_rs": -270.0,
-    "max_drawdown_rs": -692.0
+    "max_drawdown_rs": -899.0
    },
    {
     "entry": "market930",
     "exit": "tgt1",
     "days": 44,
     "trades": 44,
-    "win_rate": 52.3,
-    "avg_r": 0.08,
-    "total_net_rs": -51.0,
+    "win_rate": 50.0,
+    "avg_r": 0.034,
+    "total_net_rs": -346.0,
     "worst_day_rs": -270.0,
-    "max_drawdown_rs": -780.0
+    "max_drawdown_rs": -1074.0
    },
    {
     "entry": "market930",
     "exit": "tgt2",
     "days": 44,
     "trades": 44,
-    "win_rate": 50.0,
-    "avg_r": 0.231,
-    "total_net_rs": 1170.0,
+    "win_rate": 47.7,
+    "avg_r": 0.166,
+    "total_net_rs": 789.0,
     "worst_day_rs": -270.0,
-    "max_drawdown_rs": -692.0
+    "max_drawdown_rs": -899.0
    },
    {
     "entry": "market930",
     "exit": "be",
     "days": 44,
     "trades": 44,
-    "win_rate": 50.0,
-    "avg_r": 0.306,
-    "total_net_rs": 1831.0,
+    "win_rate": 47.7,
+    "avg_r": 0.241,
+    "total_net_rs": 1449.0,
     "worst_day_rs": -270.0,
-    "max_drawdown_rs": -692.0
+    "max_drawdown_rs": -899.0
    },
    {
     "entry": "pullback",
     "exit": "close",
     "days": 44,
-    "trades": 24,
-    "win_rate": 37.5,
-    "avg_r": -0.15,
-    "total_net_rs": -1335.0,
+    "trades": 25,
+    "win_rate": 36.0,
+    "avg_r": -0.184,
+    "total_net_rs": -1544.0,
     "worst_day_rs": -270.0,
-    "max_drawdown_rs": -1561.0
+    "max_drawdown_rs": -1770.0
    },
    {
     "entry": "pullback",
     "exit": "tgt1",
     "days": 44,
-    "trades": 24,
-    "win_rate": 41.7,
-    "avg_r": -0.164,
-    "total_net_rs": -1391.0,
+    "trades": 25,
+    "win_rate": 40.0,
+    "avg_r": -0.197,
+    "total_net_rs": -1599.0,
     "worst_day_rs": -270.0,
-    "max_drawdown_rs": -1710.0
+    "max_drawdown_rs": -1919.0
    },
    {
     "entry": "pullback",
     "exit": "tgt2",
     "days": 44,
-    "trades": 24,
-    "win_rate": 37.5,
-    "avg_r": -0.137,
-    "total_net_rs": -1287.0,
+    "trades": 25,
+    "win_rate": 36.0,
+    "avg_r": -0.172,
+    "total_net_rs": -1496.0,
     "worst_day_rs": -270.0,
-    "max_drawdown_rs": -1650.0
+    "max_drawdown_rs": -1858.0
    },
    {
     "entry": "pullback",
     "exit": "be",
     "days": 44,
-    "trades": 24,
-    "win_rate": 33.3,
-    "avg_r": -0.133,
-    "total_net_rs": -1245.0,
+    "trades": 25,
+    "win_rate": 32.0,
+    "avg_r": -0.167,
+    "total_net_rs": -1454.0,
     "worst_day_rs": -270.0,
-    "max_drawdown_rs": -1389.0
+    "max_drawdown_rs": -1598.0
    }
   ]
  },
@@ -144,7 +144,7 @@
    "date": "2026-10-05",
    "symbol": "APOLLOHOSP",
    "side": "SELL",
-   "relvol": 5.15,
+   "relvol": 5.3,
    "breakout": null,
    "market930": {
     "fill": 7958.5,
@@ -171,7 +171,7 @@
    "date": "2026-10-06",
    "symbol": "JINDALSTEL",
    "side": "SELL",
-   "relvol": 14.97,
+   "relvol": 15.42,
    "breakout": null,
    "market930": {
     "fill": 1055.2,
@@ -225,7 +225,7 @@
    "date": "2026-10-08",
    "symbol": "ITC",
    "side": "SELL",
-   "relvol": 10.17,
+   "relvol": 10.88,
    "breakout": {
     "fill": 258.2,
     "stop": 261.4,
@@ -252,7 +252,7 @@
    "date": "2026-10-09",
    "symbol": "COLPAL",
    "side": "BUY",
-   "relvol": 22.35,
+   "relvol": 22.94,
    "breakout": {
     "fill": 1831.05,
     "stop": 1789.35,
@@ -333,7 +333,7 @@
    "date": "2026-10-14",
    "symbol": "JSWSTEEL",
    "side": "SELL",
-   "relvol": 7.47,
+   "relvol": 7.71,
    "breakout": null,
    "market930": {
     "fill": 1175.6,
@@ -360,7 +360,7 @@
    "date": "2026-10-15",
    "symbol": "CANBK",
    "side": "SELL",
-   "relvol": 8.4,
+   "relvol": 8.96,
    "breakout": {
     "fill": 117.95,
     "stop": 120.7,
@@ -441,7 +441,7 @@
    "date": "2026-10-21",
    "symbol": "HINDZINC",
    "side": "SELL",
-   "relvol": 5.52,
+   "relvol": 5.74,
    "breakout": {
     "fill": 548.85,
     "stop": 553.85,
@@ -468,7 +468,7 @@
    "date": "2026-10-22",
    "symbol": "ETERNAL",
    "side": "BUY",
-   "relvol": 14.44,
+   "relvol": 15.85,
    "breakout": {
     "fill": 317.45,
     "stop": 312.25,
@@ -621,7 +621,7 @@
    "date": "2026-10-29",
    "symbol": "PVRINOX",
    "side": "BUY",
-   "relvol": 5.77,
+   "relvol": 9.2,
    "breakout": null,
    "market930": {
     "fill": 1482.4,
@@ -756,7 +756,7 @@
    "date": "2026-11-05",
    "symbol": "ASHOKLEY",
    "side": "BUY",
-   "relvol": 31.31,
+   "relvol": 18.06,
    "breakout": {
     "fill": 167.22,
     "stop": 164.6,
@@ -792,7 +792,7 @@
    "date": "2026-11-06",
    "symbol": "MPHASIS",
    "side": "BUY",
-   "relvol": 27.34,
+   "relvol": 32.34,
    "breakout": null,
    "market930": {
     "fill": 2632.6,
@@ -819,7 +819,7 @@
    "date": "2026-11-09",
    "symbol": "GLENMARK",
    "side": "BUY",
-   "relvol": 7.77,
+   "relvol": 8.65,
    "breakout": {
     "fill": 2639.25,
     "stop": 2607.9,
@@ -846,7 +846,7 @@
    "date": "2026-11-11",
    "symbol": "SBILIFE",
    "side": "SELL",
-   "relvol": 5.98,
+   "relvol": 6.58,
    "breakout": {
     "fill": 1762.25,
     "stop": 1777.65,
@@ -873,7 +873,7 @@
    "date": "2026-11-12",
    "symbol": "TATAPOWER",
    "side": "BUY",
-   "relvol": 9.17,
+   "relvol": 10.0,
    "breakout": null,
    "market930": {
     "fill": 364.85,
@@ -900,7 +900,7 @@
    "date": "2026-11-13",
    "symbol": "ALKEM",
    "side": "SELL",
-   "relvol": 8.71,
+   "relvol": 9.17,
    "breakout": null,
    "market930": {
     "fill": 5168.5,
@@ -927,7 +927,7 @@
    "date": "2026-11-16",
    "symbol": "EICHERMOT",
    "side": "SELL",
-   "relvol": 11.95,
+   "relvol": 14.15,
    "breakout": {
     "fill": 7744.95,
     "stop": 7836.0,
@@ -954,7 +954,7 @@
    "date": "2026-11-17",
    "symbol": "MAXHEALTH",
    "side": "BUY",
-   "relvol": 4.38,
+   "relvol": 4.61,
    "breakout": null,
    "market930": {
     "fill": 1033.4,
@@ -981,7 +981,7 @@
    "date": "2026-11-18",
    "symbol": "BAJAJFINSV",
    "side": "SELL",
-   "relvol": 1.97,
+   "relvol": 2.3,
    "breakout": null,
    "market930": {
     "fill": 1841.1,
@@ -1006,30 +1006,39 @@
   },
   {
    "date": "2026-11-19",
-   "symbol": "HEROMOTOCO",
-   "side": "BUY",
-   "relvol": 3.09,
+   "symbol": "SUNTV",
+   "side": "SELL",
+   "relvol": 5.43,
    "breakout": {
-    "fill": 5401.05,
-    "stop": 5332.5,
-    "exit": 5556.0,
-    "how": "close",
-    "qty": 2,
-    "r": 2.26,
-    "gross": 309.9,
-    "net": 298.25
+    "fill": 686.5,
+    "stop": 695.25,
+    "exit": 695.25,
+    "how": "stop",
+    "qty": 22,
+    "r": -1.0,
+    "gross": -192.5,
+    "net": -208.6
    },
    "market930": {
-    "fill": 5366.5,
-    "stop": 5264.0,
-    "exit": 5556.0,
-    "how": "close",
-    "qty": 1,
-    "r": 1.849,
-    "gross": 189.5,
-    "net": 183.69
+    "fill": 688.25,
+    "stop": 704.0,
+    "exit": 704.0,
+    "how": "stop",
+    "qty": 12,
+    "r": -1.0,
+    "gross": -189.0,
+    "net": -197.84
    },
-   "pullback": null
+   "pullback": {
+    "fill": 695.25,
+    "stop": 704.0,
+    "exit": 704.0,
+    "how": "stop",
+    "qty": 22,
+    "r": -1.0,
+    "gross": -192.5,
+    "net": -208.8
+   }
   },
   {
    "date": "2026-11-20",
@@ -1089,7 +1098,7 @@
    "date": "2026-11-25",
    "symbol": "TATACONSUM",
    "side": "BUY",
-   "relvol": 4.43,
+   "relvol": 5.12,
    "breakout": {
     "fill": 1169.15,
     "stop": 1161.25,
@@ -1143,7 +1152,7 @@
    "date": "2026-11-27",
    "symbol": "ADANIPORTS",
    "side": "BUY",
-   "relvol": 49.4,
+   "relvol": 58.55,
    "breakout": null,
    "market930": {
     "fill": 1925.8,
@@ -1591,15 +1600,15 @@
    },
    {
     "date": "2026-11-19",
-    "symbol": "HEROMOTOCO",
-    "fill": 5401.05,
-    "stop": 5332.5,
-    "exit": 5556.0,
-    "how": "close",
-    "qty": 2,
-    "r": 2.26,
-    "gross": 309.9,
-    "net": 298.25
+    "symbol": "SUNTV",
+    "fill": 686.5,
+    "stop": 695.25,
+    "exit": 695.25,
+    "how": "stop",
+    "qty": 22,
+    "r": -1.0,
+    "gross": -192.5,
+    "net": -208.6
    },
    {
     "date": "2026-11-23",
@@ -1905,15 +1914,15 @@
    },
    {
     "date": "2026-11-19",
-    "symbol": "HEROMOTOCO",
-    "fill": 5401.05,
-    "stop": 5332.5,
-    "exit": 5469.6,
-    "how": "target",
-    "qty": 2,
-    "r": 1.0,
-    "gross": 137.1,
-    "net": 125.56
+    "symbol": "SUNTV",
+    "fill": 686.5,
+    "stop": 695.25,
+    "exit": 695.25,
+    "how": "stop",
+    "qty": 22,
+    "r": -1.0,
+    "gross": -192.5,
+    "net": -208.6
    },
    {
     "date": "2026-11-23",
@@ -2219,15 +2228,15 @@
    },
    {
     "date": "2026-11-19",
-    "symbol": "HEROMOTOCO",
-    "fill": 5401.05,
-    "stop": 5332.5,
-    "exit": 5538.15,
-    "how": "target",
-    "qty": 2,
-    "r": 2.0,
-    "gross": 274.2,
-    "net": 262.57
+    "symbol": "SUNTV",
+    "fill": 686.5,
+    "stop": 695.25,
+    "exit": 695.25,
+    "how": "stop",
+    "qty": 22,
+    "r": -1.0,
+    "gross": -192.5,
+    "net": -208.6
    },
    {
     "date": "2026-11-23",
@@ -2533,15 +2542,15 @@
    },
    {
     "date": "2026-11-19",
-    "symbol": "HEROMOTOCO",
-    "fill": 5401.05,
-    "stop": 5332.5,
-    "exit": 5556.0,
-    "how": "close",
-    "qty": 2,
-    "r": 2.26,
-    "gross": 309.9,
-    "net": 298.25
+    "symbol": "SUNTV",
+    "fill": 686.5,
+    "stop": 695.25,
+    "exit": 695.25,
+    "how": "stop",
+    "qty": 22,
+    "r": -1.0,
+    "gross": -192.5,
+    "net": -208.6
    },
    {
     "date": "2026-11-23",
@@ -3015,15 +3024,15 @@
    },
    {
     "date": "2026-11-19",
-    "symbol": "HEROMOTOCO",
-    "fill": 5366.5,
-    "stop": 5264.0,
-    "exit": 5556.0,
-    "how": "close",
-    "qty": 1,
-    "r": 1.849,
-    "gross": 189.5,
-    "net": 183.69
+    "symbol": "SUNTV",
+    "fill": 688.25,
+    "stop": 704.0,
+    "exit": 704.0,
+    "how": "stop",
+    "qty": 12,
+    "r": -1.0,
+    "gross": -189.0,
+    "net": -197.84
    },
    {
     "date": "2026-11-20",
@@ -3545,15 +3554,15 @@
    },
    {
     "date": "2026-11-19",
-    "symbol": "HEROMOTOCO",
-    "fill": 5366.5,
-    "stop": 5264.0,
-    "exit": 5469.0,
-    "how": "target",
-    "qty": 1,
-    "r": 1.0,
-    "gross": 102.5,
-    "net": 96.74
+    "symbol": "SUNTV",
+    "fill": 688.25,
+    "stop": 704.0,
+    "exit": 704.0,
+    "how": "stop",
+    "qty": 12,
+    "r": -1.0,
+    "gross": -189.0,
+    "net": -197.84
    },
    {
     "date": "2026-11-20",
@@ -4075,15 +4084,15 @@
    },
    {
     "date": "2026-11-19",
-    "symbol": "HEROMOTOCO",
-    "fill": 5366.5,
-    "stop": 5264.0,
-    "exit": 5556.0,
-    "how": "close",
-    "qty": 1,
-    "r": 1.849,
-    "gross": 189.5,
-    "net": 183.69
+    "symbol": "SUNTV",
+    "fill": 688.25,
+    "stop": 704.0,
+    "exit": 704.0,
+    "how": "stop",
+    "qty": 12,
+    "r": -1.0,
+    "gross": -189.0,
+    "net": -197.84
    },
    {
     "date": "2026-11-20",
@@ -4605,15 +4614,15 @@
    },
    {
     "date": "2026-11-19",
-    "symbol": "HEROMOTOCO",
-    "fill": 5366.5,
-    "stop": 5264.0,
-    "exit": 5556.0,
-    "how": "close",
-    "qty": 1,
-    "r": 1.849,
-    "gross": 189.5,
-    "net": 183.69
+    "symbol": "SUNTV",
+    "fill": 688.25,
+    "stop": 704.0,
+    "exit": 704.0,
+    "how": "stop",
+    "qty": 12,
+    "r": -1.0,
+    "gross": -189.0,
+    "net": -197.84
    },
    {
     "date": "2026-11-20",
@@ -4966,6 +4975,18 @@
     "net": -269.21
    },
    {
+    "date": "2026-11-19",
+    "symbol": "SUNTV",
+    "fill": 695.25,
+    "stop": 704.0,
+    "exit": 704.0,
+    "how": "stop",
+    "qty": 22,
+    "r": -1.0,
+    "gross": -192.5,
+    "net": -208.8
+   },
+   {
     "date": "2026-11-20",
     "symbol": "TATASTEEL",
     "fill": 176.55,
@@ -5254,6 +5275,18 @@
     "r": -1.0,
     "gross": -197.95,
     "net": -269.21
+   },
+   {
+    "date": "2026-11-19",
+    "symbol": "SUNTV",
+    "fill": 695.25,
+    "stop": 704.0,
+    "exit": 704.0,
+    "how": "stop",
+    "qty": 22,
+    "r": -1.0,
+    "gross": -192.5,
+    "net": -208.8
    },
    {
     "date": "2026-11-20",
@@ -5546,6 +5579,18 @@
     "net": -269.21
    },
    {
+    "date": "2026-11-19",
+    "symbol": "SUNTV",
+    "fill": 695.25,
+    "stop": 704.0,
+    "exit": 704.0,
+    "how": "stop",
+    "qty": 22,
+    "r": -1.0,
+    "gross": -192.5,
+    "net": -208.8
+   },
+   {
     "date": "2026-11-20",
     "symbol": "TATASTEEL",
     "fill": 176.55,
@@ -5834,6 +5879,18 @@
     "r": -1.0,
     "gross": -197.95,
     "net": -269.21
+   },
+   {
+    "date": "2026-11-19",
+    "symbol": "SUNTV",
+    "fill": 695.25,
+    "stop": 704.0,
+    "exit": 704.0,
+    "how": "stop",
+    "qty": 22,
+    "r": -1.0,
+    "gross": -192.5,
+    "net": -208.8
    },
    {
     "date": "2026-11-20",
