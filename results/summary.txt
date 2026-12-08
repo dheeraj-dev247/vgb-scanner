@@ -1,0 +1,14 @@
+Period 2026-10-05 to 2026-12-08, 44 days, risk Rs 200/trade; 3 day(s) where the official open changed BUY/SELL vs the 5-min bar open
+entry     exit    trades   win%    avgR   net Rs   worst   maxDD
+breakout  close       26   69.2   1.126     5113  -262.0    -480
+breakout  tgt1        26   76.9   0.546     2153  -262.0    -506
+breakout  tgt2        26   69.2    0.83     3584  -262.0    -480
+breakout  be          26   57.7   1.065     4770  -262.0    -543
+market930 close       44   50.0   0.296     1745  -270.0    -692
+market930 tgt1        44   52.3    0.08      -51  -270.0    -780
+market930 tgt2        44   50.0   0.231     1170  -270.0    -692
+market930 be          44   50.0   0.306     1831  -270.0    -692
+pullback  close       24   37.5   -0.15    -1335  -270.0   -1561
+pullback  tgt1        24   41.7  -0.164    -1391  -270.0   -1710
+pullback  tgt2        24   37.5  -0.137    -1287  -270.0   -1650
+pullback  be          24   33.3  -0.133    -1245  -270.0   -1389
