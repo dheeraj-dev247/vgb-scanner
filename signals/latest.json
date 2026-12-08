@@ -1,7 +1,7 @@
 {
   "date": "2026-12-08",
-  "generated_at": "2026-12-08 09:32 IST",
-  "data_as_of": "09:35",
+  "generated_at": "2026-12-08 12:15 IST",
+  "data_as_of": "12:20",
   "rules": "Top relative-volume F&O stock at 9:30, 15-min breakout, stop at middle, exit 3:20",
   "candidates": [
     {
@@ -85,7 +85,7 @@
       "change_pct": 1.63
     }
   ],
-  "status": "waiting_for_breakout",
+  "status": "cancelled_no_breakout",
   "pick": {
     "symbol": "BHARATFORG",
     "relvol": 45.17,
@@ -129,7 +129,7 @@
         "actual_risk": 979.2
       }
     ],
-    "last_price": 1966.9,
-    "status": "waiting_for_breakout"
+    "last_price": 1996.1,
+    "status": "cancelled_no_breakout"
   }
 }
