@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [entry-comparison]
-    paths: ["compare_entries.py", ".github/workflows/compare.yml"]
+    paths: ["compare_entries.py", "data_check.py", ".github/workflows/compare.yml"]
 
 permissions:
   contents: write
@@ -22,6 +22,7 @@ jobs:
           pip install yfinance pandas numpy
           mkdir -p results
           python compare_entries.py results 58 | tee results/summary.txt
+          python data_check.py results 58 | tee results/data_check_log.txt
       - name: Save results to the branch
         run: |
           git config user.name "scan-bot"
