@@ -1,12 +1,12 @@
 {
   "date": "2026-12-08",
-  "generated_at": "2026-12-08 12:15 IST",
-  "data_as_of": "12:20",
+  "generated_at": "2026-12-08 15:39 IST",
+  "data_as_of": "15:30",
   "rules": "Top relative-volume F&O stock at 9:30, 15-min breakout, stop at middle, exit 3:20",
   "candidates": [
     {
       "symbol": "BHARATFORG",
-      "relvol": 45.17,
+      "relvol": 29.83,
       "side": "SELL",
       "open": 1974.1,
       "high": 1987.5,
@@ -16,7 +16,7 @@
     },
     {
       "symbol": "BEL",
-      "relvol": 10.13,
+      "relvol": 7.21,
       "side": "SELL",
       "open": 409.7,
       "high": 410.4,
@@ -26,7 +26,7 @@
     },
     {
       "symbol": "GODREJPROP",
-      "relvol": 8.89,
+      "relvol": 6.46,
       "side": "BUY",
       "open": 1835.1,
       "high": 1878.2,
@@ -36,7 +36,7 @@
     },
     {
       "symbol": "TECHM",
-      "relvol": 7.46,
+      "relvol": 4.43,
       "side": "SELL",
       "open": 953.45,
       "high": 953.45,
@@ -46,7 +46,7 @@
     },
     {
       "symbol": "CHOLAFIN",
-      "relvol": 5.72,
+      "relvol": 4.25,
       "side": "BUY",
       "open": 1717.1,
       "high": 1770.8,
@@ -55,18 +55,8 @@
       "change_pct": 3.55
     },
     {
-      "symbol": "POWERGRID",
-      "relvol": 4.08,
-      "side": "SELL",
-      "open": 264.3,
-      "high": 265.05,
-      "low": 263.5,
-      "price_930": 263.85,
-      "change_pct": -0.25
-    },
-    {
       "symbol": "MPHASIS",
-      "relvol": 4.05,
+      "relvol": 3.47,
       "side": "SELL",
       "open": 2437.7,
       "high": 2449.7,
@@ -75,20 +65,30 @@
       "change_pct": -1.18
     },
     {
-      "symbol": "GRASIM",
-      "relvol": 4.01,
+      "symbol": "PERSISTENT",
+      "relvol": 2.28,
+      "side": "SELL",
+      "open": 6400.0,
+      "high": 6400.0,
+      "low": 6304.0,
+      "price_930": 6358.5,
+      "change_pct": -1.27
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "relvol": 1.97,
       "side": "BUY",
-      "open": 3091.8,
-      "high": 3142.9,
-      "low": 3091.8,
-      "price_930": 3130.3,
-      "change_pct": 1.63
+      "open": 1077.4,
+      "high": 1090.2,
+      "low": 1072.6,
+      "price_930": 1087.1,
+      "change_pct": 0.65
     }
   ],
   "status": "cancelled_no_breakout",
   "pick": {
     "symbol": "BHARATFORG",
-    "relvol": 45.17,
+    "relvol": 29.83,
     "side": "SELL",
     "open": 1974.1,
     "high": 1987.5,
@@ -129,7 +129,7 @@
         "actual_risk": 979.2
       }
     ],
-    "last_price": 1996.1,
+    "last_price": 1966.0,
     "status": "cancelled_no_breakout"
   }
 }
