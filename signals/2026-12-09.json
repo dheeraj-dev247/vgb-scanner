@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09 09:31 IST",
+  "data_as_of": "09:35",
+  "rules": "Top relative-volume F&O stock at 9:30, 15-min breakout, stop at middle, exit 3:20",
+  "candidates": [
+    {
+      "symbol": "ETERNAL",
+      "relvol": 10.14,
+      "side": "BUY",
+      "open": 382.15,
+      "high": 394.5,
+      "low": 381.8,
+      "price_930": 393.8,
+      "change_pct": 4.12
+    },
+    {
+      "symbol": "GODREJPROP",
+      "relvol": 6.26,
+      "side": "SELL",
+      "open": 1893.0,
+      "high": 1909.8,
+      "low": 1878.1,
+      "price_930": 1886.5,
+      "change_pct": 0.99
+    },
+    {
+      "symbol": "BIOCON",
+      "relvol": 5.51,
+      "side": "BUY",
+      "open": 389.75,
+      "high": 395.15,
+      "low": 389.15,
+      "price_930": 390.1,
+      "change_pct": 0.49
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "relvol": 5.17,
+      "side": "SELL",
+      "open": 2251.9,
+      "high": 2251.9,
+      "low": 2219.0,
+      "price_930": 2232.4,
+      "change_pct": -0.72
+    },
+    {
+      "symbol": "SBILIFE",
+      "relvol": 5.04,
+      "side": "BUY",
+      "open": 1785.3,
+      "high": 1803.5,
+      "low": 1775.8,
+      "price_930": 1800.1,
+      "change_pct": -0.7
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "relvol": 4.34,
+      "side": "BUY",
+      "open": 948.0,
+      "high": 970.7,
+      "low": 948.0,
+      "price_930": 968.1,
+      "change_pct": 3.48
+    },
+    {
+      "symbol": "TITAN",
+      "relvol": 4.28,
+      "side": "BUY",
+      "open": 4824.1,
+      "high": 4929.9,
+      "low": 4818.2,
+      "price_930": 4896.8,
+      "change_pct": 1.66
+    },
+    {
+      "symbol": "LT",
+      "relvol": 3.82,
+      "side": "BUY",
+      "open": 4176.0,
+      "high": 4207.8,
+      "low": 4170.0,
+      "price_930": 4184.8,
+      "change_pct": 0.53
+    }
+  ],
+  "status": "waiting_for_breakout",
+  "pick": {
+    "symbol": "ETERNAL",
+    "relvol": 10.14,
+    "side": "BUY",
+    "open": 382.15,
+    "high": 394.5,
+    "low": 381.8,
+    "price_930": 393.8,
+    "change_pct": 4.12,
+    "entry_trigger": 394.55,
+    "entry_limit": 394.94,
+    "stop": 388.15,
+    "risk_per_share": 6.4,
+    "sizes": [
+      {
+        "risk": 100,
+        "capital": 10000,
+        "qty": 15,
+        "position_value": 5918,
+        "actual_risk": 96.0
+      },
+      {
+        "risk": 200,
+        "capital": 20000,
+        "qty": 31,
+        "position_value": 12231,
+        "actual_risk": 198.4
+      },
+      {
+        "risk": 500,
+        "capital": 50000,
+        "qty": 78,
+        "position_value": 30775,
+        "actual_risk": 499.2
+      },
+      {
+        "risk": 1000,
+        "capital": 100000,
+        "qty": 156,
+        "position_value": 61550,
+        "actual_risk": 998.4
+      }
+    ],
+    "last_price": 394.25,
+    "status": "waiting_for_breakout"
+  }
+}
